@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Eimaan Khan">
+  <meta name="description" content="Wayfarer Week 7 — Smart travel recommendations and a travel assistant. Set your budget, travel type, duration and preferred environment, then get ranked destination matches with reasons, estimated costs and chat-style travel advice.">
+  <title>Wayfarer · Smart Travel Assistant (Week 7)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#preferences">Skip to travel preferences</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Wayfarer home">Wayfarer<span>Week 7 · Smart</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">☰</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#preferences">Preferences</a>
+        <a href="#recommendations">Recommendations</a>
+        <a href="#assistant">Assistant</a>
+        <a href="#optimization">Optimization</a>
+        <a href="credits.html">Credits</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="badge">✦ Week 7 · Smart Travel Assistant</p>
+          <h1>Tell us your style. <em>We’ll find your place.</em></h1>
+          <p class="lead">No more scrolling every destination. Tell Wayfarer your budget, travel type, trip length and favourite environment — our rule-based smart engine ranks the places that fit you, explains why, and estimates the cost.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#preferences">✦ Get my recommendations</a>
+            <a class="btn btn-ghost" href="#assistant">Ask the travel assistant</a>
+          </div>
+          <div class="hero-stats" aria-label="How the smart engine works">
+            <span><strong>10</strong> destinations scored</span>
+            <span><strong>5</strong> preference signals</span>
+            <span><strong>0</strong> guesswork — every match explained</span>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Your current top match">
+          <p class="hero-card-label">Your top match right now</p>
+          <div id="hero-top-match" aria-live="polite"><p class="muted-light">Scoring destinations for you…</p></div>
+          <div class="hero-flow" aria-label="How recommendations work">
+            <span>Preferences</span><i>→</i><span>Smart scoring</span><i>→</i><span>Ranked matches</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 1. Travel preference form -->
+    <section class="section" id="preferences">
+      <div class="container">
+        <p class="eyebrow">Week 7 · Travel preference form</p>
+        <h2>What kind of trip are you dreaming of?</h2>
+        <p class="section-lead">Pick a few preferences. Recommendations update live as you change them, and your choices are saved on this device for next time.</p>
+
+        <form id="preference-form" class="pref-panel" novalidate>
+          <fieldset class="pref-group">
+            <legend>Budget</legend>
+            <div class="chip-row" id="budget-chips" role="radiogroup" aria-label="Budget"></div>
+            <p class="hint" id="budget-hint"></p>
+          </fieldset>
+
+          <fieldset class="pref-group">
+            <legend>Travel type</legend>
+            <div class="chip-row" id="type-chips" role="radiogroup" aria-label="Travel type"></div>
+          </fieldset>
+
+          <fieldset class="pref-group">
+            <legend>Preferred environment</legend>
+            <div class="chip-row" id="category-chips" role="radiogroup" aria-label="Preferred destination category"></div>
+          </fieldset>
+
+          <div class="pref-sliders">
+            <div class="pref-group">
+              <label for="duration-input">Trip duration: <output id="duration-output" for="duration-input">5 days</output></label>
+              <input type="range" id="duration-input" min="2" max="10" step="1" value="5" aria-describedby="duration-hint">
+              <p class="hint" id="duration-hint">2–10 days. We compare this with each place’s ideal trip length.</p>
+            </div>
+            <div class="pref-group">
+              <label for="travelers-input">Number of travelers</label>
+              <div class="stepper">
+                <button type="button" id="travelers-minus" aria-label="One fewer traveler">−</button>
+                <input type="number" id="travelers-input" min="1" max="10" step="1" value="2" inputmode="numeric" aria-describedby="travelers-input-error">
+                <button type="button" id="travelers-plus" aria-label="One more traveler">+</button>
+              </div>
+              <p class="field-error" id="travelers-input-error" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="pref-actions">
+            <button class="btn btn-primary" type="submit">✦ Find my matches</button>
+            <button class="btn btn-outline" type="button" id="reset-preferences">Reset preferences</button>
+            <p class="hint" id="saved-note" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2 + 3. Recommendation system and smart cards -->
+    <section class="section section-alt" id="recommendations">
+      <div class="container">
+        <p class="eyebrow">Week 7 · Recommendation system</p>
+        <h2>Recommended for you</h2>
+        <p class="section-lead" id="rec-summary" aria-live="polite">Scoring destinations against your preferences…</p>
+        <div class="rec-grid" id="rec-grid"></div>
+        <div id="rec-empty" class="empty-state" hidden>
+          <h3>No strong matches yet</h3>
+          <p>Try a different environment or a higher budget — or keep scrolling, we still show your closest matches above.</p>
+        </div>
+
+        <div class="services-panel" id="services-panel" aria-label="Recommended services for your top destination">
+          <h3 id="services-heading">Complete the trip</h3>
+          <p class="muted" id="services-lead">Services and activities that pair with your top match.</p>
+          <div class="service-row" id="service-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Travel assistant -->
+    <section class="section" id="assistant">
+      <div class="container">
+        <p class="eyebrow">Week 7 · Travel assistant</p>
+        <h2>Ask Wayfarer anything</h2>
+        <p class="section-lead">Tap a question or type your own — try “cheap beach trip”, “best for kids” or “I love mountains”. Answers use real ratings and costs from the platform, plus your preferences above.</p>
+
+        <div class="chat-panel">
+          <div class="chat-head">
+            <span class="chat-avatar" aria-hidden="true">✦</span>
+            <div>
+              <strong>Wayfarer Assistant</strong>
+              <small>Rule-based travel help · answers instantly</small>
+            </div>
+            <button class="btn btn-small btn-outline" type="button" id="clear-chat">Clear chat</button>
+          </div>
+          <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Conversation with the travel assistant"></div>
+          <div class="chip-row chat-chips" id="question-chips" aria-label="Suggested questions"></div>
+          <form class="chat-form" id="chat-form">
+            <label class="visually-hidden" for="chat-input">Ask the travel assistant</label>
+            <input type="text" id="chat-input" placeholder="Ask about budget, families, beaches, adventure…" autocomplete="off" maxlength="200">
+            <button class="btn btn-primary" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Platform optimization -->
+    <section class="section section-alt" id="optimization">
+      <div class="container">
+        <p class="eyebrow">Week 7 · Platform optimization</p>
+        <h2>Faster, clearer, easier for everyone</h2>
+        <p class="section-lead">This week also polished the platform itself. Here is what was improved on this page — the same patterns now guide the earlier weeks.</p>
+        <div class="opt-grid">
+          <article class="opt-card"><h3>⚡ Faster loading</h3><p>Images are lazy-loaded, served at card size (800px instead of full size) with width/height reserved, so the page paints fast and never jumps.</p></article>
+          <article class="opt-card"><h3>🧭 Clear navigation</h3><p>Sticky header, skip link, semantic landmarks and a mobile menu keep every section one tap away.</p></article>
+          <article class="opt-card"><h3>📱 Mobile responsive</h3><p>Preference chips, recommendation cards and the chat reflow cleanly from desktop to small phones.</p></article>
+          <article class="opt-card"><h3>♿ Accessibility</h3><p>Keyboard-friendly chips and sliders, visible focus rings, aria-live updates, labelled controls and reduced-motion support.</p></article>
+          <article class="opt-card"><h3>📝 Friendlier forms</h3><p>Live updates instead of dead ends, sensible defaults, inline validation and preferences saved in local storage.</p></article>
+          <article class="opt-card"><h3>🌙 Empty &amp; loading states</h3><p>Skeleton shimmer while scoring, a helpful empty state with next steps, and graceful fallbacks if data is missing.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Wayfarer</strong> · Week 7 · Smart Travel Features &amp; Platform Optimization</p>
+      <p>Designed &amp; built by <strong>Eimaan Khan</strong> · <a href="credits.html">Photo credits</a> · <a href="../index.html">All internship weeks</a></p>
+    </div>
+  </footer>
+
+  <!-- Destination details dialog -->
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="dialog-title">
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/smart.js"></script>
+</body>
+</html>

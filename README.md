@@ -11,7 +11,7 @@ Weekly web development internship tasks (Weeks 2–8), each in its own folder.
 | 4 | Wayfarer · Smart Trip Planner (trip creation, day-by-day itinerary) | [`week-4/`](week-4/) |
 | 5 | Wayfarer · Travel Services & Booking (services, booking workflow) | [`week-5/`](week-5/) |
 | 6 | Wayfarer · Reviews & Travel Community (ratings, reviews, helpful votes) | [`week-6/`](week-6/) |
-| 7 | Coming soon | — |
+| 7 | Wayfarer · Smart Travel Assistant (recommendations, assistant, optimization) | [`week-7/`](week-7/) |
 | 8 | Coming soon | — |
 
 ## Week 2 — Wayfarer
@@ -157,3 +157,49 @@ File structure:
 - `week-6/js/reviews.js` — seed extension, stats/filter/sort logic,
   star picker, validation, helpful votes, leaderboards, local storage
 - `week-6/js/` — `data.js`, `utils.js` (shared Wayfarer data and helpers)
+
+## Week 7 — Smart Travel Features & Platform Optimization
+
+The platform starts helping travelers decide, instead of only displaying
+information: a smart recommendation engine plus a chat-style travel
+assistant, in a deep slate/indigo + cyan→lime design.
+
+- **Travel preference form** — budget (Low / Medium / High with per-day
+  bands), travel type (Adventure, Relaxation, Family, Cultural, Luxury,
+  Budget), preferred environment (Beaches, Mountains, Historical, Adventure,
+  Cultural, Nature & Wildlife, or Any), trip duration slider (2–10 days) and
+  number of travelers with a stepper and validation. Preferences update the
+  recommendations live and are saved in local storage, with a reset option.
+- **Recommendation system** — rule-based JavaScript scoring (no ML): each of
+  the 10 destinations is scored out of ~99 on environment match (30), travel
+  type match (25), budget fit (20), duration fit vs ideal days (15) and
+  rating (up to 9). Adventure + Mountains + Medium budget ranks Hunza,
+  Skardu and Swat at the top, as in the task example. Matching services for
+  the top destination are recommended underneath.
+- **Smart recommendation cards** — photo, name, location, rating, match-score
+  ring, estimated total cost (daily cost × duration × travelers), a generated
+  "Why recommended" list explaining every matched rule, and a View Details
+  dialog with highlights, activities, best season, cost breakdown and links
+  to the Week 4 planner, Week 5 booking and Week 6 reviews.
+- **Travel assistant** — chat interface with suggested question chips ("Where
+  should I travel?", "What can I do there?", "What should I choose for a low
+  budget?", "Which destination is suitable for families?" and more), free-text
+  input with keyword matching (cheap, family/kids, adventure, beach, mountain,
+  culture, luxury, relax, food, cost, season…), typing indicator, answers
+  built from real ratings/costs and your current preferences, follow-up chips
+  and clear-chat.
+- **Platform optimization** — lazy-loaded images served at card size (800px)
+  with reserved width/height, semantic landmarks and skip link, keyboard-
+  friendly chips/sliders with visible focus, aria-live updates, skeleton
+  shimmer while scoring, helpful empty state, reduced-motion support and
+  fully responsive layouts. An optimization checklist section on the page
+  documents the improvements.
+
+File structure:
+
+- `week-7/index.html` — hero, preference form, recommendations, assistant, optimization
+- `week-7/credits.html` — photo credits (Wikimedia Commons, CC licenses)
+- `week-7/css/styles.css` — Week 7 slate/indigo + cyan→lime design system
+- `week-7/js/smart.js` — scoring engine, recommendation cards, travel
+  assistant keyword logic, preference persistence (`window.SmartLogic`)
+- `week-7/js/` — `data.js`, `utils.js` (shared Wayfarer data and helpers)
