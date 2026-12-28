@@ -64,7 +64,12 @@
   function photoOf(item, width) {
     const dest = item && item.photos ? item : destById(item && item.destinationId);
     const url = dest && dest.photos && dest.photos[0];
-    return url ? url.replace(/width=\d+/, 'width=' + (width || 800)) : '';
+    if (!url) return '';
+    // Direct thumb.wikimedia.org URLs: swap the /960px-/ size segment
+    // for a standard Wikimedia thumbnail size.
+    const w = width || 800;
+    const size = w <= 500 ? 500 : w <= 960 ? 960 : 1280;
+    return url.replace(/\/\d+px-/, '/' + size + 'px-');
   }
   const initials = (name) => String(name || '?').trim().split(/\s+/).slice(0, 2).map((p) => p[0].toUpperCase()).join('') || '?';
 
@@ -604,7 +609,7 @@
     if (!g.photos.length) return;
     g.index = (g.index + delta + g.photos.length) % g.photos.length;
     const img = document.querySelector('dialog[open] .dialog-hero img');
-    if (img) img.src = g.photos[g.index].replace(/width=\d+/, 'width=1200');
+    if (img) img.src = g.photos[g.index].replace(/\/\d+px-/, '/1280px-');
   }
 
   /* ------------------------------ theme -------------------------------- */

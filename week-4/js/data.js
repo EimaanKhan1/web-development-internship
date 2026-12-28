@@ -237,54 +237,54 @@ window.DATA = {
   const D = window.DATA;
   const PHOTOS = {
     "hunza": [
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Hunza_Valley_HDR.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Attabad_Lake%2C_Hunza_Pakistan.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Baltit_Fort%2C_Karimabad%2C_Hunza%2C_Gilgit_Baltistan.jpg?width=1200"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Hunza_Valley_HDR.jpg/960px-Hunza_Valley_HDR.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Attabad_Lake%2C_Hunza_Pakistan.jpg/960px-Attabad_Lake%2C_Hunza_Pakistan.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Baltit_Fort%2C_Karimabad%2C_Hunza%2C_Gilgit_Baltistan.jpg/960px-Baltit_Fort%2C_Karimabad%2C_Hunza%2C_Gilgit_Baltistan.jpg"
     ],
     "skardu": [
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Shangrila%2C_Lower_Kachura_Lake.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Upper_kachura_lake%2C_skardu%2C_baltistan.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Sheoser_lake_deosai_national_park.jpg?width=1200"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Shangrila%2C_Lower_Kachura_Lake.jpg/960px-Shangrila%2C_Lower_Kachura_Lake.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Upper_kachura_lake%2C_skardu%2C_baltistan.jpg/960px-Upper_kachura_lake%2C_skardu%2C_baltistan.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Sheoser_lake_deosai_national_park.jpg/960px-Sheoser_lake_deosai_national_park.jpg"
     ],
     "swat": [
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Kalam%2C_Swat_%28Pakistan%29.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Kalam_in_Swat_Pakistan_G.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/River_Swat_Pakistan_3.jpg?width=1200"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Kalam%2C_Swat_%28Pakistan%29.jpg/960px-Kalam%2C_Swat_%28Pakistan%29.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Kalam_in_Swat_Pakistan_G.jpg/960px-Kalam_in_Swat_Pakistan_G.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/River_Swat_Pakistan_3.jpg/960px-River_Swat_Pakistan_3.jpg"
     ],
     "maldives": [
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Diamonds_Thudufushi_Beach_and_Water_Villas%2C_May_2017_-08.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Bathala_%28Maldives%29_8.JPG?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Baa_atoll_islands.JPG?width=1200"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Diamonds_Thudufushi_Beach_and_Water_Villas%2C_May_2017_-08.jpg/960px-Diamonds_Thudufushi_Beach_and_Water_Villas%2C_May_2017_-08.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Bathala_%28Maldives%29_8.JPG/960px-Bathala_%28Maldives%29_8.JPG",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Baa_atoll_islands.JPG/960px-Baa_atoll_islands.JPG"
     ],
     "santorini": [
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Oia_Santorini_2023.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Santorin_%28GR%29%2C_Ia_--_2017_--_2698.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Oia_dal_battello_al_tramonto_-_Santorini_-_Grecia_-_agosto_2018.jpg?width=1200"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Oia_Santorini_2023.jpg/960px-Oia_Santorini_2023.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Santorin_%28GR%29%2C_Ia_--_2017_--_2698.jpg/960px-Santorin_%28GR%29%2C_Ia_--_2017_--_2698.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Oia_dal_battello_al_tramonto_-_Santorini_-_Grecia_-_agosto_2018.jpg/960px-Oia_dal_battello_al_tramonto_-_Santorini_-_Grecia_-_agosto_2018.jpg"
     ],
     "bali": [
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Rice_fields_at_Jatiluwih._Bali%2C_Indonesia.JPG?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Rejang_Adat.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Pura_Bratan_Bali.jpg?width=1200"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Rice_fields_at_Jatiluwih._Bali%2C_Indonesia.JPG/960px-Rice_fields_at_Jatiluwih._Bali%2C_Indonesia.JPG",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Rejang_Adat.jpg/960px-Rejang_Adat.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Pura_Bratan_Bali.jpg/960px-Pura_Bratan_Bali.jpg"
     ],
     "cappadocia": [
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Cappadociasunrise.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Cappadocia_camini_delle_fate.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Uchisar_Castle.jpg?width=1200"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Cappadociasunrise.jpg/960px-Cappadociasunrise.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Cappadocia_camini_delle_fate.jpg/960px-Cappadocia_camini_delle_fate.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Uchisar_Castle.jpg/960px-Uchisar_Castle.jpg"
     ],
     "petra": [
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Al_khazneh.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Petra_Siq%2C_entrance_to_the_ancient_Nabatean_city_of_Petra%2C_Jordan.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Al_Deir_Petra.JPG?width=1200"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Al_khazneh.jpg/960px-Al_khazneh.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Petra_Siq%2C_entrance_to_the_ancient_Nabatean_city_of_Petra%2C_Jordan.jpg/960px-Petra_Siq%2C_entrance_to_the_ancient_Nabatean_city_of_Petra%2C_Jordan.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Al_Deir_Petra.JPG/960px-Al_Deir_Petra.JPG"
     ],
     "kyoto": [
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Fushimi-Inari-Shrine-Senbon-Torii-2018-Luka-Peternel.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Kinkaku-ji_temple_in_Kyoto.jpg?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/2021_Sagano_Bamboo_forest_in_Arashiyama%2C_Kyoto%2C_Japan.jpg?width=1200"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Fushimi-Inari-Shrine-Senbon-Torii-2018-Luka-Peternel.jpg/960px-Fushimi-Inari-Shrine-Senbon-Torii-2018-Luka-Peternel.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Kinkaku-ji_temple_in_Kyoto.jpg/960px-Kinkaku-ji_temple_in_Kyoto.jpg",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/2021_Sagano_Bamboo_forest_in_Arashiyama%2C_Kyoto%2C_Japan.jpg/960px-2021_Sagano_Bamboo_forest_in_Arashiyama%2C_Kyoto%2C_Japan.jpg"
     ],
     "serengeti": [
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Serengeti-Landscape-2012.JPG?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Lion_Serengeti.JPG?width=1200",
-        "https://commons.wikimedia.org/wiki/Special:FilePath/Wildebeest_Jumping_Into_the_Mara_River.jpg?width=1200"
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Serengeti-Landscape-2012.JPG/960px-Serengeti-Landscape-2012.JPG",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Lion_Serengeti.JPG/960px-Lion_Serengeti.JPG",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Wildebeest_Jumping_Into_the_Mara_River.jpg/960px-Wildebeest_Jumping_Into_the_Mara_River.jpg"
     ]
 };
   /* Photographs are loaded from Wikimedia Commons (see credits.html for authors and licenses). */

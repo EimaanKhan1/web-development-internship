@@ -333,7 +333,10 @@
 
   const photoAt = (dest, width) => {
     const src = (dest.photos && dest.photos[0]) || '';
-    return src.replace('width=1200', 'width=' + width);
+    // Direct thumb.wikimedia.org URLs: swap the /960px-/ size segment
+    // for a standard Wikimedia thumbnail size.
+    const size = width <= 500 ? 500 : width <= 960 ? 960 : 1280;
+    return src.replace(/\/\d+px-/, '/' + size + 'px-');
   };
 
   function chipGroup(containerId, name, options, current, iconFor) {
