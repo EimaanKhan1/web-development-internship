@@ -12,12 +12,12 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/personal.css">
 </head>
-<body>
+<body class="week3-theme">
   <a class="skip-link" href="#dashboard">Skip to your dashboard</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Wayfarer home">Wayfarer<span>Travel &amp; Tourism</span></a>
+      <a class="brand" href="#top" aria-label="Wayfarer home">Wayfarer<span>Week 3 · Personalized</span></a>
       <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">Menu</button>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <a href="#top" aria-current="page">Home</a>
@@ -35,9 +35,15 @@
       <div class="photo-bg" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Hunza_Valley_HDR.jpg?width=1200')" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Week 3 · Personalized travel experience</p>
-          <h1>Welcome back, <em id="heroName">traveler.</em></h1>
-          <p class="lead">Wayfarer now remembers you. Save favorite destinations with the heart button, plan trips, and pick up right where you left off — your dashboard, favorites and profile are stored on this device.</p>
+          <p class="week3-badge">✦ Week 3 · Personalized Travel Experience</p>
+          <h1>Your trips, your favorites, <em>your Wayfarer.</em></h1>
+          <p class="hero-greeting">Welcome back, <span id="heroName">Eimaan.</span></p>
+          <p class="lead">New in Week 3: Wayfarer remembers you. Build your profile, save favorite destinations with the heart button, plan trips, and see recommendations shaped by what you love — all stored on this device.</p>
+          <div class="btn-row hero-ctas">
+            <a class="btn btn-primary" href="#dashboard">Open my dashboard</a>
+            <a class="btn btn-coral" href="#favorites">♥ My favorites</a>
+            <a class="btn btn-ghost" href="#profile">My profile</a>
+          </div>
 
           <form class="search-panel" id="searchForm" role="search" style="margin-top:1.8rem">
             <label for="searchInput">Search destinations or countries</label>
@@ -48,13 +54,13 @@
             <p class="hint" id="resultCount" aria-live="polite"></p>
           </form>
           <div class="btn-row" style="margin-top:1rem">
-            <a class="btn btn-primary" href="#dashboard">Open my dashboard</a>
-            <button class="btn btn-ghost" type="button" id="surpriseBtn">Surprise me</button>
+            <button class="btn btn-ghost" type="button" id="surpriseBtn">🎲 Surprise me</button>
           </div>
         </div>
 
-        <aside class="panel" aria-label="Your Wayfarer at a glance">
-          <p class="eyebrow">Your Wayfarer</p>
+        <aside class="panel hero-panel" aria-label="Your Wayfarer at a glance">
+          <div class="hero-chip"><span class="hero-chip-avatar" aria-hidden="true">♥</span><div><strong>Your personalized Wayfarer</strong><span>Profile · Favorites · Dashboard</span></div></div>
+          <p class="eyebrow">Your Wayfarer at a glance</p>
           <dl class="kv">
             <div><dt>Favorite destinations</dt><dd id="heroFavCount">0</dd></div>
             <div><dt>Planned trips</dt><dd id="heroPlanCount">0</dd></div>
@@ -66,12 +72,22 @@
       </div>
     </section>
 
+    <!-- ================= Week 3 feature strip ================= -->
+    <section class="feature-strip" aria-label="What is new in Week 3">
+      <div class="container feature-grid">
+        <a class="feature-card" href="#profile"><span class="feature-icon" aria-hidden="true">👤</span><strong>User Profile</strong><span>Your name, bio, favorites &amp; planned trips</span></a>
+        <a class="feature-card" href="#favorites"><span class="feature-icon" aria-hidden="true">♥</span><strong>Favorites System</strong><span>Save, remove &amp; view places you love</span></a>
+        <a class="feature-card" href="#dashboard"><span class="feature-icon" aria-hidden="true">✦</span><strong>Personalized Dashboard</strong><span>Recently viewed &amp; recommendations for you</span></a>
+        <a class="feature-card" href="#dashboard"><span class="feature-icon" aria-hidden="true">💾</span><strong>Local Storage Saved</strong><span>Your choices stay saved after refresh</span></a>
+      </div>
+    </section>
+
     <!-- ================= Personalized dashboard ================= -->
     <section class="section reveal" id="dashboard" aria-labelledby="dashboard-title">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Personalized dashboard</p>
+            <p class="eyebrow">Week 3 · Personalized dashboard</p>
             <h2 id="dashboard-title">Your journey, <em>at a glance.</em></h2>
           </div>
           <p class="meta" id="dashboardGreeting" aria-live="polite"></p>
@@ -132,7 +148,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">The collection</p>
+            <p class="eyebrow">Week 3 · Save with the heart ♥</p>
             <h2 id="explore-title">Destinations</h2>
           </div>
           <label class="sort" for="sortSelect">Sort by
@@ -163,7 +179,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Saved by you</p>
+            <p class="eyebrow">Week 3 · Saved by you</p>
             <h2 id="favorites-title">My favorite <em>destinations.</em></h2>
           </div>
           <p class="meta" id="favSummary" aria-live="polite"></p>
@@ -182,7 +198,7 @@
     <!-- ================= Profile ================= -->
     <section class="section section-alt reveal" id="profile" aria-labelledby="profile-title">
       <div class="container">
-        <p class="eyebrow">User profile</p>
+        <p class="eyebrow">Week 3 · User profile</p>
         <h2 id="profile-title" class="sr-only">Your profile</h2>
 
         <div class="profile-card">
@@ -239,7 +255,7 @@
     <section class="section reveal" id="about" aria-labelledby="about-title">
       <div class="container split-even">
         <div>
-          <p class="eyebrow">How Week 3 works</p>
+          <p class="eyebrow">Week 3 · How it works</p>
           <h2 id="about-title">A site that <em>remembers you.</em></h2>
         </div>
         <ol class="ticks" style="font-size:1.02rem">
