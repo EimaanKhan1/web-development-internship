@@ -1,6 +1,7 @@
 # Web Development Internship — Eimaan Khan
 
-Weekly web development internship tasks (Weeks 2–8), each in its own folder.
+Weekly web development internship tasks (Weeks 1–8). Week 1 is the personal
+portfolio (separate live site); Weeks 2–8 are each in their own folder here.
 
 **Final project:** [`week-8/`](week-8/) — **Wayfarer, the Travel & Tourism
 Experience Platform**, combining all eight weeks into one professional product:
@@ -13,6 +14,7 @@ and a meet-the-developer profile. Built with HTML, CSS and JavaScript by
 
 | Week | Project | Folder |
 |------|---------|--------|
+| 1 | Eimaan Khan · Portfolio (project foundation) | [Live site](https://eimaankhan1.github.io/my-portfolio/) |
 | 2 | Wayfarer · Destination Exploration (travel & tourism site) | [`week-2/`](week-2/) |
 | 3 | Wayfarer · Personalized Travel Experience (profile, favorites, dashboard) | [`week-3/`](week-3/) |
 | 4 | Wayfarer · Smart Trip Planner (trip creation, day-by-day itinerary) | [`week-4/`](week-4/) |
