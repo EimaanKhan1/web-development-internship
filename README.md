@@ -10,7 +10,7 @@ Weekly web development internship tasks (Weeks 2–8), each in its own folder.
 | 3 | Wayfarer · Personalized Travel Experience (profile, favorites, dashboard) | [`week-3/`](week-3/) |
 | 4 | Wayfarer · Smart Trip Planner (trip creation, day-by-day itinerary) | [`week-4/`](week-4/) |
 | 5 | Wayfarer · Travel Services & Booking (services, booking workflow) | [`week-5/`](week-5/) |
-| 6 | Coming soon | — |
+| 6 | Wayfarer · Reviews & Travel Community (ratings, reviews, helpful votes) | [`week-6/`](week-6/) |
 | 7 | Coming soon | — |
 | 8 | Coming soon | — |
 
@@ -120,3 +120,40 @@ File structure:
 - `week-5/js/booking.js` — services catalogue extension, filtering/search,
   details dialog, validation, pricing, confirmation, local storage bookings
 - `week-5/js/` — `data.js`, `utils.js` (shared Wayfarer data and helpers)
+
+## Week 6 — Reviews, Ratings & Travel Community
+
+The platform gains user-generated feedback: travelers rate destinations and
+services, write reviews, and help each other decide. Bright mint + violet +
+amber community design, clearly different from Weeks 2–5.
+
+- **Review section** — 36 seeded reviews (shared data plus extra seeds so
+  every star level 1–5 is represented), each with initials avatar, name,
+  verified-trip badge, star rating with label, title, review text, date and
+  the destination/service reviewed with its photo.
+- **Rating system** — interactive 1–5 star picker with hover preview,
+  keyboard (arrow keys) support and labels: 1 Poor, 2 Needs Improvement,
+  3 Average, 4 Good, 5 Excellent.
+- **Write a review** — name, destination/service selector, star rating,
+  optional title, review text, optional photo by URL or upload (max 400 KB,
+  with preview), inline validation and a live preview card.
+- **Review filtering** — All / 5 / 4 / 3 / 2 / 1 star chips with counts,
+  plus destination filter, keyword search and sorting (most helpful,
+  newest, highest, lowest).
+- **Helpful button** — "👍 Helpful — 24" on every review; one toggle vote
+  per visitor, persisted in local storage.
+- **Average rating** — community average (4.1 / 5 from the seeded reviews), total reviews and
+  5→1 star distribution progress bars that also act as filters, updating
+  live when a review is added.
+- **Community** — most-helpful review spotlight, top-rated destinations
+  leaderboard, top reviewers leaderboard and community stats. Your own
+  reviews are saved in local storage and can be deleted.
+
+File structure:
+
+- `week-6/index.html` — hero, rating summary, reviews, write-a-review, community
+- `week-6/credits.html` — photo credits (Wikimedia Commons, CC licenses)
+- `week-6/css/styles.css` — Week 6 mint + violet + amber design system
+- `week-6/js/reviews.js` — seed extension, stats/filter/sort logic,
+  star picker, validation, helpful votes, leaderboards, local storage
+- `week-6/js/` — `data.js`, `utils.js` (shared Wayfarer data and helpers)

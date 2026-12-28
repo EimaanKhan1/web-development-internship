@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Eimaan Khan">
+  <meta name="description" content="Wayfarer Week 6 — Reviews, ratings and travel community. Read traveler reviews, rate destinations and services, mark helpful reviews and share your own experience.">
+  <title>Wayfarer · Reviews &amp; Travel Community (Week 6)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#reviews">Skip to reviews</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Wayfarer home">Wayfarer<span>Week 6 · Community</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">☰</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#summary">Ratings</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#write">Write a review</a>
+        <a href="#community">Community</a>
+        <a href="credits.html">Credits</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="badge">✦ Week 6 · Reviews &amp; Travel Community</p>
+          <h1>Real trips. Real travelers. <em>Real reviews.</em></h1>
+          <p class="lead">After exploring, planning and booking, travelers come back and share how it really went. Read honest ratings, mark the reviews that helped you, and add your own voice to the community.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#write">★ Write a review</a>
+            <a class="btn btn-ghost" href="#reviews">Read community reviews</a>
+          </div>
+          <div class="hero-stats" id="hero-stats" aria-live="polite"></div>
+        </div>
+        <aside class="hero-card" aria-label="Community rating summary preview">
+          <p class="hero-card-label">Community average</p>
+          <div class="hero-average"><span id="hero-average">–</span><small>/ 5</small></div>
+          <div id="hero-stars" class="hero-stars"></div>
+          <p id="hero-total" class="hero-total">Loading reviews…</p>
+          <div class="hero-flow" aria-label="How the community works">
+            <span>Visit</span><i>→</i><span>Rate ★</span><i>→</i><span>Review</span><i>→</i><span>Help others</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Average rating summary -->
+    <section class="section" id="summary">
+      <div class="container">
+        <p class="eyebrow">Week 6 · Average rating</p>
+        <h2>How the community rates Wayfarer trips</h2>
+        <div class="summary-grid">
+          <div class="summary-main card-panel">
+            <div class="summary-score">
+              <span id="avg-score">–</span><small>/ 5</small>
+            </div>
+            <div id="avg-stars" class="avg-stars"></div>
+            <p id="avg-total" class="muted">–</p>
+            <p class="muted small">Tap a star row to filter the reviews below.</p>
+          </div>
+          <div class="summary-bars card-panel" id="rating-bars" aria-label="Rating distribution"></div>
+          <div class="spotlight card-panel" id="spotlight" aria-label="Most helpful review"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews + filters -->
+    <section class="section section-alt" id="reviews">
+      <div class="container">
+        <p class="eyebrow">Week 6 · Review section</p>
+        <h2>Traveler reviews</h2>
+
+        <div class="toolbar card-panel">
+          <div class="chip-row" id="star-filters" role="group" aria-label="Filter by star rating"></div>
+          <div class="toolbar-fields">
+            <label class="field grow">
+              <span>Search reviews</span>
+              <input type="search" id="review-search" placeholder="Search name, place or keyword…">
+            </label>
+            <label class="field">
+              <span>Destination</span>
+              <select id="destination-filter"></select>
+            </label>
+            <label class="field">
+              <span>Sort by</span>
+              <select id="review-sort">
+                <option value="helpful">Most helpful</option>
+                <option value="newest">Newest first</option>
+                <option value="highest">Highest rated</option>
+                <option value="lowest">Lowest rated</option>
+              </select>
+            </label>
+            <button class="btn btn-ghost" type="button" id="clear-filters">Clear</button>
+          </div>
+        </div>
+
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <div class="review-grid" id="review-list"></div>
+        <div class="empty-state" id="review-empty" hidden>
+          <p class="empty-icon">★</p>
+          <h3>No reviews match those filters</h3>
+          <p>Try a different star rating or destination — or be the first to write one.</p>
+          <a class="btn btn-primary" href="#write">Write a review</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Write a review -->
+    <section class="section" id="write">
+      <div class="container">
+        <p class="eyebrow">Week 6 · Write a review</p>
+        <h2>Share your experience</h2>
+        <div class="write-grid">
+          <form class="card-panel review-form" id="review-form" novalidate>
+            <label class="field">
+              <span>Your name *</span>
+              <input type="text" id="review-name" placeholder="e.g. Eimaan Khan" autocomplete="name">
+              <p class="field-error" id="review-name-error"></p>
+            </label>
+
+            <label class="field">
+              <span>Destination or service *</span>
+              <select id="review-item"></select>
+              <p class="field-error" id="review-item-error"></p>
+            </label>
+
+            <div class="field">
+              <span id="rating-label">Your rating *</span>
+              <div class="star-picker" id="star-picker" role="radiogroup" aria-labelledby="rating-label"></div>
+              <p class="rating-caption" id="rating-caption">Select 1 to 5 stars</p>
+              <p class="field-error" id="rating-error"></p>
+            </div>
+
+            <label class="field">
+              <span>Review title (optional)</span>
+              <input type="text" id="review-title" placeholder="e.g. Amazing experience!" maxlength="80">
+            </label>
+
+            <label class="field">
+              <span>Your review *</span>
+              <textarea id="review-text" rows="4" placeholder="What was it really like? The hotel, the views, the staff, the food…"></textarea>
+              <p class="field-error" id="review-text-error"></p>
+            </label>
+
+            <label class="field">
+              <span>Photo URL (optional)</span>
+              <input type="url" id="review-image-url" placeholder="https://…">
+              <p class="field-error" id="review-image-url-error"></p>
+            </label>
+
+            <label class="field">
+              <span>…or upload a photo (optional, max 400 KB)</span>
+              <input type="file" id="review-image-file" accept="image/*">
+              <p class="field-error" id="review-image-file-error"></p>
+            </label>
+
+            <div class="image-preview" id="image-preview" hidden>
+              <img id="image-preview-img" alt="Your review photo preview">
+              <button class="btn btn-ghost btn-small" type="button" id="image-remove">Remove photo</button>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">Submit review ★</button>
+            <p class="muted small">Your review is saved in this browser (local storage) and appears at the top of the community list.</p>
+          </form>
+
+          <aside class="card-panel preview-panel" aria-label="Live review preview">
+            <h3>Live preview</h3>
+            <p class="muted small">This is how your review card will look.</p>
+            <div id="review-preview"></div>
+            <div class="rating-guide">
+              <h4>Rating guide</h4>
+              <ul>
+                <li><span class="guide-stars">★★★★★</span> 5 · Excellent</li>
+                <li><span class="guide-stars">★★★★☆</span> 4 · Good</li>
+                <li><span class="guide-stars">★★★☆☆</span> 3 · Average</li>
+                <li><span class="guide-stars">★★☆☆☆</span> 2 · Needs Improvement</li>
+                <li><span class="guide-stars">★☆☆☆☆</span> 1 · Poor</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section class="section section-alt" id="community">
+      <div class="container">
+        <p class="eyebrow">Week 6 · Travel community</p>
+        <h2>Community leaderboard</h2>
+        <div class="community-grid">
+          <div class="card-panel">
+            <h3>🏆 Top-rated destinations</h3>
+            <p class="muted small">Average community rating per destination (including its services).</p>
+            <ol class="leaderboard" id="destination-leaderboard"></ol>
+          </div>
+          <div class="card-panel">
+            <h3>✍️ Top reviewers</h3>
+            <p class="muted small">Ranked by helpful votes from fellow travelers.</p>
+            <ol class="leaderboard" id="reviewer-leaderboard"></ol>
+          </div>
+          <div class="card-panel">
+            <h3>🌍 Community stats</h3>
+            <div id="community-stats"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Wayfarer</strong> · Week 6 — Reviews, Ratings &amp; Travel Community</p>
+      <p>Built by Eimaan Khan · CODIORA Web Development Internship · <a href="credits.html">Photo credits</a></p>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/reviews.js"></script>
+</body>
+</html>
