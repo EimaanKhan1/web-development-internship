@@ -10,18 +10,20 @@ booking, reviews and ratings, and smart recommendations, with dark/light mode
 and a meet-the-developer profile. Built with HTML, CSS and JavaScript by
 **Eimaan Khan** (CODIORA Web Development Internship, UET Mardan).
 
-## Projects
+## 🌐 Live Websites — click to open
 
-| Week | Project | Folder |
-|------|---------|--------|
-| 1 | Eimaan Khan · Portfolio (project foundation) | [Live site](https://eimaankhan1.github.io/my-portfolio/) |
-| 2 | Wayfarer · Destination Exploration (travel & tourism site) | [`week-2/`](week-2/) |
-| 3 | Wayfarer · Personalized Travel Experience (profile, favorites, dashboard) | [`week-3/`](week-3/) |
-| 4 | Wayfarer · Smart Trip Planner (trip creation, day-by-day itinerary) | [`week-4/`](week-4/) |
-| 5 | Wayfarer · Travel Services & Booking (services, booking workflow) | [`week-5/`](week-5/) |
-| 6 | Wayfarer · Reviews & Travel Community (ratings, reviews, helpful votes) | [`week-6/`](week-6/) |
-| 7 | Wayfarer · Smart Travel Assistant (recommendations, assistant, optimization) | [`week-7/`](week-7/) |
-| 8 | Wayfarer · Travel & Tourism Experience Platform (final project) | [`week-8/`](week-8/) |
+### 👉 [Open All Weeks 1–8](https://eimaankhan1.github.io/web-development-internship/)
+
+| Week | Project | Live Website (click) | Code |
+|------|---------|----------------------|------|
+| 1 | Eimaan Khan · Portfolio | [▶ Open Week 1](https://eimaankhan1.github.io/my-portfolio/) | separate repo |
+| 2 | Destination Exploration | [▶ Open Week 2](https://eimaankhan1.github.io/web-development-internship/week-2/) | [`week-2/`](week-2/) |
+| 3 | Personalized Travel Experience | [▶ Open Week 3](https://eimaankhan1.github.io/web-development-internship/week-3/) | [`week-3/`](week-3/) |
+| 4 | Smart Trip Planner | [▶ Open Week 4](https://eimaankhan1.github.io/web-development-internship/week-4/) | [`week-4/`](week-4/) |
+| 5 | Travel Services & Booking | [▶ Open Week 5](https://eimaankhan1.github.io/web-development-internship/week-5/) | [`week-5/`](week-5/) |
+| 6 | Reviews & Travel Community | [▶ Open Week 6](https://eimaankhan1.github.io/web-development-internship/week-6/) | [`week-6/`](week-6/) |
+| 7 | Smart Travel Assistant | [▶ Open Week 7](https://eimaankhan1.github.io/web-development-internship/week-7/) | [`week-7/`](week-7/) |
+| 8 | Final Platform | [▶ Open Week 8 Final](https://eimaankhan1.github.io/web-development-internship/week-8/) | [`week-8/`](week-8/) |
 
 ## Week 2 — Wayfarer
 
