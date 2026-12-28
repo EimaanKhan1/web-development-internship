@@ -9,7 +9,7 @@ Weekly web development internship tasks (Weeks 2–8), each in its own folder.
 | 2 | Wayfarer · Destination Exploration (travel & tourism site) | [`week-2/`](week-2/) |
 | 3 | Wayfarer · Personalized Travel Experience (profile, favorites, dashboard) | [`week-3/`](week-3/) |
 | 4 | Wayfarer · Smart Trip Planner (trip creation, day-by-day itinerary) | [`week-4/`](week-4/) |
-| 5 | Coming soon | — |
+| 5 | Wayfarer · Travel Services & Booking (services, booking workflow) | [`week-5/`](week-5/) |
 | 6 | Coming soon | — |
 | 7 | Coming soon | — |
 | 8 | Coming soon | — |
@@ -89,3 +89,34 @@ File structure:
 - `week-4/js/planner.js` — trip/activity CRUD, validation, calculations,
   local storage state and rendering
 - `week-4/js/` — `data.js`, `utils.js` (shared Wayfarer data and helpers)
+
+## Week 5 — Travel Services & Booking Experience
+
+The platform moves from planning to booking: a Travel Services + Booking
+Workflow module with a deep navy + gold design.
+
+- **Travel services section** — 24 services across Hotels, Transportation,
+  Tour Packages, Activities and Restaurants, each card showing image, name,
+  location, category, rating, price, View Details and Book Now.
+- **Service details** — dialog with photo gallery, description, rating,
+  price, facilities/features, terms and a Book Now button.
+- **Booking form** — full name, email, phone, selected service, booking
+  date, number of people (with stepper) and special request, with inline
+  validation (required fields, valid email/phone, date not in the past).
+- **Booking summary** — customer, service, date, people, price per person,
+  subtotal, 5% service fee, total amount and booking status, updating live.
+- **Booking confirmation** — "Booking Request Submitted Successfully" with a
+  generated booking ID (e.g. TRV-00125); no real payment is taken.
+- **JavaScript** — category filtering, search, destination filter, sorting,
+  form validation, dynamic price calculation, booking ID generation, a
+  4-step progress indicator, toast notifications, and My Bookings saved in
+  local storage with cancel support.
+
+File structure:
+
+- `week-5/index.html` — hero, services, booking form/summary, my bookings
+- `week-5/credits.html` — photo credits (Wikimedia Commons, CC licenses)
+- `week-5/css/styles.css` — Week 5 navy + gold design system
+- `week-5/js/booking.js` — services catalogue extension, filtering/search,
+  details dialog, validation, pricing, confirmation, local storage bookings
+- `week-5/js/` — `data.js`, `utils.js` (shared Wayfarer data and helpers)

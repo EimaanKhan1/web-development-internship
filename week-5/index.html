@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Eimaan Khan">
+  <meta name="description" content="Wayfarer Week 5: browse hotels, transportation, tour packages, activities and restaurants, then complete a realistic booking request.">
+  <title>Wayfarer · Travel Services &amp; Booking (Week 5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#services">Skip to travel services</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Wayfarer home">Wayfarer<span>Week 5 · Services &amp; Booking</span></a>
+      <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#booking">Book now</a>
+        <a href="#my-bookings">My bookings <span class="nav-badge" id="bookingCount" hidden>0</span></a>
+        <a href="#how">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <p class="badge">✦ Week 5 · Travel Services &amp; Booking</p>
+          <h1>Book the stay, the ride, <em>the whole experience.</em></h1>
+          <p class="lead">Your trip is planned — now arrange what makes it real. Browse hotels, transportation, tour packages, activities and restaurants, view the details, and send a booking request in minutes.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="#services">Browse services</a>
+            <a class="btn btn-ghost" href="#my-bookings">My bookings</a>
+          </div>
+          <ol class="steps" id="stepIndicator" aria-label="Booking progress">
+            <li class="is-active" data-step="1"><span>1</span>Browse</li>
+            <li data-step="2"><span>2</span>Details</li>
+            <li data-step="3"><span>3</span>Booking</li>
+            <li data-step="4"><span>4</span>Confirmation</li>
+          </ol>
+        </div>
+        <aside class="hero-panel" aria-label="Booking at a glance">
+          <p class="eyebrow">At a glance</p>
+          <dl class="kv">
+            <div><dt>Services</dt><dd id="statServices">—</dd></div>
+            <div><dt>Categories</dt><dd>5</dd></div>
+            <div><dt>Destinations</dt><dd>10</dd></div>
+            <div><dt>Payment</dt><dd>On confirmation</dd></div>
+          </dl>
+          <p class="meta">This is a front-end booking experience: requests are saved in your browser and no real payment is taken.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Week 5 · Travel services</p>
+            <h2 id="services-title">Hotels, rides, tours &amp; tables</h2>
+            <p class="lead small">Filter by category, search by name or place, then open details or book straight away.</p>
+          </div>
+          <p class="result-count" id="resultCount" aria-live="polite"></p>
+        </div>
+
+        <div class="toolbar" role="search">
+          <label class="field grow">
+            <span>Search services</span>
+            <input type="search" id="serviceSearch" placeholder="Try “Hunza”, “balloon”, “hotel”…" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Destination</span>
+            <select id="destinationFilter"><option value="All">All destinations</option></select>
+          </label>
+          <label class="field">
+            <span>Sort by</span>
+            <select id="sortSelect">
+              <option value="recommended">Recommended</option>
+              <option value="rating">Highest rated</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="chips" id="categoryChips" role="group" aria-label="Filter by service category"></div>
+
+        <div class="grid-cards" id="serviceGrid" aria-live="polite"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <h3>No services match that search.</h3>
+          <p>Try a different category, destination or a shorter search word.</p>
+          <button class="btn btn-gold" type="button" id="resetFilters">Show all services</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="booking" aria-labelledby="booking-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Week 5 · Booking request</p>
+            <h2 id="booking-title">Complete your booking</h2>
+            <p class="lead small">Fill in your details — the summary updates live as you type. No payment is taken now.</p>
+          </div>
+        </div>
+
+        <div class="booking-layout">
+          <form class="booking-form" id="bookingForm" novalidate>
+            <div class="form-grid">
+              <label class="field">
+                <span>Full name *</span>
+                <input type="text" id="bkName" name="name" placeholder="e.g. Eimaan Khan" autocomplete="name">
+                <p class="field-error" id="bkName-error" aria-live="polite"></p>
+              </label>
+              <label class="field">
+                <span>Email *</span>
+                <input type="email" id="bkEmail" name="email" placeholder="you@example.com" autocomplete="email">
+                <p class="field-error" id="bkEmail-error" aria-live="polite"></p>
+              </label>
+              <label class="field">
+                <span>Phone number *</span>
+                <input type="tel" id="bkPhone" name="phone" placeholder="+92 300 1234567" autocomplete="tel">
+                <p class="field-error" id="bkPhone-error" aria-live="polite"></p>
+              </label>
+              <label class="field">
+                <span>Selected service *</span>
+                <select id="bkService" name="service"></select>
+                <p class="field-error" id="bkService-error" aria-live="polite"></p>
+              </label>
+              <label class="field">
+                <span>Booking date *</span>
+                <input type="date" id="bkDate" name="date">
+                <p class="field-error" id="bkDate-error" aria-live="polite"></p>
+              </label>
+              <label class="field">
+                <span>Number of people *</span>
+                <span class="people-row">
+                  <button type="button" class="stepper" id="peopleMinus" aria-label="One fewer person">−</button>
+                  <input type="number" id="bkPeople" name="people" min="1" max="50" value="2">
+                  <button type="button" class="stepper" id="peoplePlus" aria-label="One more person">+</button>
+                </span>
+                <p class="field-error" id="bkPeople-error" aria-live="polite"></p>
+              </label>
+              <label class="field full">
+                <span>Special request</span>
+                <textarea id="bkRequest" name="request" rows="3" placeholder="Window seat, early check-in, vegetarian meals…"></textarea>
+                <p class="field-error" id="bkRequest-error" aria-live="polite"></p>
+              </label>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-gold btn-large" type="submit">Submit booking request</button>
+              <button class="btn btn-ghost dark" type="button" id="clearForm">Clear form</button>
+            </div>
+            <p class="meta">Fields marked * are required. You will receive a booking ID instantly; payment is arranged after the provider confirms availability.</p>
+          </form>
+
+          <aside class="summary-card" aria-labelledby="summary-title">
+            <p class="eyebrow">Booking summary</p>
+            <h3 id="summary-title">Your request</h3>
+            <div id="summaryBody"></div>
+          </aside>
+        </div>
+
+        <div class="confirmation" id="confirmation" hidden tabindex="-1"></div>
+      </div>
+    </section>
+
+    <section class="section" id="my-bookings" aria-labelledby="my-bookings-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Saved in this browser</p>
+            <h2 id="my-bookings-title">My bookings</h2>
+            <p class="lead small">Your booking requests, newest first. Cancel any request you no longer need.</p>
+          </div>
+        </div>
+        <div id="bookingList"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <p class="eyebrow">How booking works</p>
+        <h2 id="how-title">From browsing to booked in four steps</h2>
+        <div class="how-grid">
+          <article class="how-card"><span>1</span><h3>Browse services</h3><p>Filter hotels, transportation, tours, activities and restaurants by category, destination or search.</p></article>
+          <article class="how-card"><span>2</span><h3>View details</h3><p>Check photos, rating, facilities and terms before you decide.</p></article>
+          <article class="how-card"><span>3</span><h3>Send the request</h3><p>Enter your details and date; the total updates live with travelers and fees.</p></article>
+          <article class="how-card"><span>4</span><h3>Get your booking ID</h3><p>Instant confirmation with a booking ID. Payment follows provider confirmation.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle">
+    <div class="dialog-inner">
+      <div class="gallery" aria-roledescription="carousel" aria-label="Service gallery">
+        <div class="gallery-track" id="galleryTrack"></div>
+        <div class="gallery-controls">
+          <button class="btn btn-small" type="button" id="prevSlide" aria-label="Previous image">&larr; Prev</button>
+          <div class="dots" id="galleryDots"></div>
+          <button class="btn btn-small" type="button" id="nextSlide" aria-label="Next image">Next &rarr;</button>
+        </div>
+      </div>
+      <button class="dialog-close" type="button" data-close aria-label="Close details">&times;</button>
+      <div class="dialog-body" id="detailContent"></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Wayfarer</strong> · Travel Services &amp; Booking · Week 5</span>
+      <span><a href="../index.html">All projects</a> · <a href="credits.html">Photo credits</a> · Designed &amp; built by <strong>Eimaan Khan</strong></span>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>
