@@ -14,6 +14,14 @@ and a meet-the-developer profile. Built with HTML, CSS and JavaScript by
 
 ### 👉 [Open All Weeks 1–8](https://eimaankhan1.github.io/web-development-internship/)
 
+[![Week 2 Hunza](https://commons.wikimedia.org/wiki/Special:FilePath/Hunza_Valley_HDR.jpg?width=400)](https://eimaankhan1.github.io/web-development-internship/week-2/)
+[![Week 3 Santorini](https://commons.wikimedia.org/wiki/Special:FilePath/Oia_Santorini_2023.jpg?width=400)](https://eimaankhan1.github.io/web-development-internship/week-3/)
+[![Week 4 Skardu](https://commons.wikimedia.org/wiki/Special:FilePath/Shangrila%2C_Lower_Kachura_Lake.jpg?width=400)](https://eimaankhan1.github.io/web-development-internship/week-4/)
+[![Week 5 Maldives](https://commons.wikimedia.org/wiki/Special:FilePath/Diamonds_Thudufushi_Beach_and_Water_Villas%2C_May_2017_-08.jpg?width=400)](https://eimaankhan1.github.io/web-development-internship/week-5/)
+[![Week 6 Bali](https://commons.wikimedia.org/wiki/Special:FilePath/Rice_fields_at_Jatiluwih._Bali%2C_Indonesia.JPG?width=400)](https://eimaankhan1.github.io/web-development-internship/week-6/)
+[![Week 7 Cappadocia](https://commons.wikimedia.org/wiki/Special:FilePath/Cappadociasunrise.jpg?width=400)](https://eimaankhan1.github.io/web-development-internship/week-7/)
+[![Week 8 Swat](https://commons.wikimedia.org/wiki/Special:FilePath/Kalam%2C_Swat_%28Pakistan%29.jpg?width=400)](https://eimaankhan1.github.io/web-development-internship/week-8/)
+
 | Week | Project | Live Website (click) | Code |
 |------|---------|----------------------|------|
 | 1 | Eimaan Khan · Portfolio | [▶ Open Week 1](https://eimaankhan1.github.io/my-portfolio/) | separate repo |
