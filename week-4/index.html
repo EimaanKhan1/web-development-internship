@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Eimaan Khan">
+  <meta name="description" content="Wayfarer Smart Trip Planner: create a trip, organize activities day by day, and view a complete itinerary summary.">
+  <title>Wayfarer · Smart Trip Planner (Week 4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#create">Skip to trip planner</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Wayfarer Smart Trip Planner home">Wayfarer<span>Week 4 · Smart Trip Planner</span></a>
+      <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#create">Create trip</a>
+        <a href="#my-trips">My trips</a>
+        <a href="#planner">Itinerary</a>
+        <a href="#summary">Summary</a>
+        <a href="../week-3/index.html">Week 3</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============================= HERO ============================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="badge">✦ Week 4 · Smart Trip Planner</p>
+          <h1>Plan the trip, <em>day by day.</em></h1>
+          <p class="lead">Week 2 helped you discover destinations and Week 3 made them personal. Now turn a favorite place into a real plan: pick dates, organize activities into each day, and watch your itinerary and budget update live.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#create">Create my trip</a>
+            <button class="btn btn-ghost" type="button" id="sampleBtn">Load sample Hunza trip</button>
+          </div>
+          <ul class="hero-points">
+            <li>Trip form with validation</li>
+            <li>Day-by-day itinerary</li>
+            <li>Saved in local storage</li>
+          </ul>
+        </div>
+        <aside class="hero-card" aria-label="Planner at a glance">
+          <img id="heroPhoto" src="https://commons.wikimedia.org/wiki/Special:FilePath/Attabad_Lake%2C_Hunza_Pakistan.jpg?width=1200" alt="Attabad Lake, Hunza Valley">
+          <div class="hero-card-body">
+            <p class="eyebrow">How it works</p>
+            <ol class="steps">
+              <li><strong>Create</strong> a trip with dates &amp; travelers</li>
+              <li><strong>Add activities</strong> to each day</li>
+              <li><strong>Review</strong> the summary &amp; estimated budget</li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================== CREATE TRIP ========================== -->
+    <section class="section" id="create" aria-labelledby="create-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Step 1 · Create a trip</p>
+            <h2 id="create-title">Where are you going?</h2>
+          </div>
+          <p class="section-note">Days and estimated budget are calculated automatically from your dates.</p>
+        </div>
+
+        <div class="create-grid">
+          <form class="panel form" id="tripForm" novalidate>
+            <h3 id="tripFormTitle">New trip</h3>
+
+            <div class="field">
+              <label for="tripName">Trip name *</label>
+              <input id="tripName" name="tripName" type="text" placeholder="e.g. Hunza summer escape" maxlength="80" autocomplete="off">
+              <p class="field-error" id="tripName-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="destination">Destination *</label>
+              <select id="destination" name="destination"></select>
+              <p class="field-error" id="destination-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field" id="customDestinationWrap" hidden>
+              <label for="customDestination">Custom destination *</label>
+              <input id="customDestination" name="customDestination" type="text" placeholder="e.g. Fairy Meadows, Pakistan" maxlength="80" autocomplete="off">
+              <p class="field-error" id="customDestination-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="startDate">Starting date *</label>
+                <input id="startDate" name="startDate" type="date">
+                <p class="field-error" id="startDate-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="endDate">Ending date *</label>
+                <input id="endDate" name="endDate" type="date">
+                <p class="field-error" id="endDate-error" aria-live="polite"></p>
+              </div>
+              <div class="field field-small">
+                <label for="travelers">Travelers *</label>
+                <input id="travelers" name="travelers" type="number" min="1" max="50" step="1" value="2">
+                <p class="field-error" id="travelers-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="description">Trip description</label>
+              <textarea id="description" name="description" rows="3" maxlength="300" placeholder="What is this trip about? (optional)"></textarea>
+              <p class="field-error" id="description-error" aria-live="polite"></p>
+            </div>
+
+            <p class="calc-preview" id="tripCalc" aria-live="polite"></p>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" type="submit" id="tripSubmitBtn">Create trip</button>
+              <button class="btn btn-ghost" type="button" id="tripCancelEditBtn" hidden>Cancel editing</button>
+              <button class="btn btn-ghost" type="button" id="sampleBtn2">Load sample trip</button>
+            </div>
+          </form>
+
+          <aside class="panel dest-preview" aria-label="Destination preview">
+            <img id="destPhoto" src="" alt="">
+            <div class="dest-preview-body">
+              <p class="eyebrow" id="destCategory">Destination</p>
+              <h3 id="destName">Pick a destination</h3>
+              <p class="meta" id="destMeta"></p>
+              <p id="destShort"></p>
+              <dl class="kv">
+                <div><dt>Daily cost</dt><dd id="destCost">—</dd></div>
+                <div><dt>Ideal stay</dt><dd id="destIdeal">—</dd></div>
+                <div><dt>Best time</dt><dd id="destBest">—</dd></div>
+                <div><dt>Rating</dt><dd id="destRating">—</dd></div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== MY TRIPS =========================== -->
+    <section class="section section-alt" id="my-trips" aria-labelledby="my-trips-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Saved on this device</p>
+            <h2 id="my-trips-title">My trips</h2>
+          </div>
+          <p class="section-note" id="tripCount"></p>
+        </div>
+        <div class="trip-list" id="tripList"></div>
+        <div class="empty-state" id="tripListEmpty">
+          <h3>No trips yet.</h3>
+          <p>Create your first trip above, or load the sample Hunza trip to see a complete itinerary instantly.</p>
+          <button class="btn btn-primary" type="button" id="sampleBtn3">Load sample Hunza trip</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OVERVIEW + ITINERARY ==================== -->
+    <section class="section" id="planner" aria-labelledby="planner-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Step 2 · Day-by-day itinerary</p>
+            <h2 id="planner-title">Your itinerary</h2>
+          </div>
+        </div>
+
+        <div class="empty-state" id="plannerEmpty">
+          <h3>Select or create a trip first.</h3>
+          <p>Your trip overview and day-by-day itinerary will appear here.</p>
+          <a class="btn btn-primary" href="#create">Create a trip</a>
+        </div>
+
+        <div id="tripWorkspace" hidden>
+          <article class="panel overview" aria-label="Trip overview">
+            <img id="overviewPhoto" src="" alt="">
+            <div class="overview-body">
+              <p class="eyebrow">Trip overview · <span id="overviewStatus" class="status-pill"></span></p>
+              <h3 id="overviewName"></h3>
+              <p class="meta" id="overviewDestination"></p>
+              <p id="overviewDescription"></p>
+              <dl class="overview-stats">
+                <div><dt>Travel dates</dt><dd id="overviewDates"></dd></div>
+                <div><dt>Number of days</dt><dd id="overviewDays"></dd></div>
+                <div><dt>Travelers</dt><dd id="overviewTravelers"></dd></div>
+                <div><dt>Activities</dt><dd id="overviewActivities"></dd></div>
+                <div><dt>Estimated budget</dt><dd id="overviewBudget"></dd></div>
+              </dl>
+              <div class="btn-row">
+                <button class="btn btn-small" type="button" id="editTripBtn">Edit trip</button>
+                <button class="btn btn-small" type="button" id="addDayBtn">+ Add itinerary day</button>
+                <button class="btn btn-small btn-danger" type="button" id="deleteTripBtn">Delete trip</button>
+              </div>
+            </div>
+          </article>
+
+          <form class="panel form activity-form" id="activityForm" novalidate hidden>
+            <h3 id="activityFormTitle">Add activity</h3>
+            <input type="hidden" id="activityId">
+            <div class="field-row">
+              <div class="field">
+                <label for="activityDay">Day *</label>
+                <select id="activityDay"></select>
+                <p class="field-error" id="activityDay-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="activityTime">Time</label>
+                <input id="activityTime" type="time" value="09:00">
+                <p class="field-error" id="activityTime-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="activityCategory">Category *</label>
+                <select id="activityCategory"></select>
+                <p class="field-error" id="activityCategory-error" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="activityName">Activity name *</label>
+                <input id="activityName" type="text" maxlength="90" placeholder="e.g. Visit Baltit Fort" autocomplete="off">
+                <p class="field-error" id="activityName-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="activityLocation">Location</label>
+                <input id="activityLocation" type="text" maxlength="90" placeholder="e.g. Karimabad, Hunza" autocomplete="off">
+                <p class="field-error" id="activityLocation-error" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="activityDescription">Short description</label>
+              <textarea id="activityDescription" rows="2" maxlength="240" placeholder="Notes, tickets, what to bring… (optional)"></textarea>
+              <p class="field-error" id="activityDescription-error" aria-live="polite"></p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="submit" id="activitySubmitBtn">Save activity</button>
+              <button class="btn btn-ghost" type="button" id="activityCancelBtn">Cancel</button>
+            </div>
+          </form>
+
+          <div class="itinerary" id="itinerary" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== SUMMARY =========================== -->
+    <section class="section section-alt" id="summary" aria-labelledby="summary-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Step 3 · Trip summary</p>
+            <h2 id="summary-title">Complete travel plan</h2>
+          </div>
+          <div class="btn-row no-print">
+            <button class="btn btn-small" type="button" id="copySummaryBtn">Copy summary</button>
+            <button class="btn btn-small" type="button" id="printSummaryBtn">Print summary</button>
+          </div>
+        </div>
+
+        <div class="empty-state" id="summaryEmpty">
+          <h3>Nothing to summarize yet.</h3>
+          <p>Create a trip and add activities — the complete summary updates here automatically.</p>
+        </div>
+
+        <article class="panel summary-card" id="summaryCard" hidden>
+          <h3 id="summaryName"></h3>
+          <dl class="overview-stats">
+            <div><dt>Destination</dt><dd id="summaryDestination"></dd></div>
+            <div><dt>Total days</dt><dd id="summaryDays"></dd></div>
+            <div><dt>Total activities</dt><dd id="summaryActivities"></dd></div>
+            <div><dt>Travelers</dt><dd id="summaryTravelers"></dd></div>
+            <div><dt>Estimated budget</dt><dd id="summaryBudget"></dd></div>
+            <div><dt>Status</dt><dd id="summaryStatus"></dd></div>
+          </dl>
+          <div id="summaryItinerary"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Wayfarer</strong> · Smart Trip Planner · Week 4</span>
+      <span><a href="../index.html">All projects</a> · <a href="../week-3/index.html">Week 3</a> · <a href="credits.html">Photo credits</a> · Designed &amp; built by <strong>Eimaan Khan</strong></span>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/planner.js"></script>
+</body>
+</html>

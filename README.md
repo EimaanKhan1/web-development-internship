@@ -8,7 +8,7 @@ Weekly web development internship tasks (Weeks 2–8), each in its own folder.
 |------|---------|--------|
 | 2 | Wayfarer · Destination Exploration (travel & tourism site) | [`week-2/`](week-2/) |
 | 3 | Wayfarer · Personalized Travel Experience (profile, favorites, dashboard) | [`week-3/`](week-3/) |
-| 4 | Coming soon | — |
+| 4 | Wayfarer · Smart Trip Planner (trip creation, day-by-day itinerary) | [`week-4/`](week-4/) |
 | 5 | Coming soon | — |
 | 6 | Coming soon | — |
 | 7 | Coming soon | — |
@@ -56,3 +56,36 @@ File structure:
 - `week-3/js/personal.js` — profile, favorites, planned trips, recently
   viewed and recommendations (local storage state)
 - `week-3/js/` — `data.js`, `app.js`, `art.js`, `utils.js` (from Week 2)
+
+## Week 4 — Smart Trip Planner
+
+The Travel & Tourism platform grows from discovery into planning: a Trip
+Planning & Itinerary Management module with a fresh sky/teal + orange design.
+
+- **Create a trip** — form for trip name, destination (the 10 Wayfarer
+  destinations or a custom place), starting/ending dates, number of travelers
+  and description, with inline validation (required fields, end date on/after
+  start date, travelers ≥ 1) and a live days/budget preview.
+- **Trip overview** — destination photo, travel dates, calculated number of
+  days, travelers, activity count, estimated budget
+  (daily cost × days × travelers) and status (Upcoming / Ongoing / Completed).
+- **Day-by-day itinerary** — one card per day generated from the trip dates;
+  add an extra itinerary day at any time.
+- **Activity cards** — name, location, time, short description and category
+  (Sightseeing, Food, Adventure, Shopping, Culture, Entertainment) with
+  color-coded chips; add, edit and remove activities.
+- **Trip summary** — destination, total days, total activities, travelers,
+  estimated budget and the complete itinerary, with copy-to-clipboard and
+  print-friendly summary.
+- **JavaScript** — date calculation, dynamic budget/summary updates, form
+  validation, toast notifications, multiple saved trips in local storage, and
+  a one-click sample Hunza trip.
+
+File structure:
+
+- `week-4/index.html` — hero, create-trip form, my trips, itinerary, summary
+- `week-4/credits.html` — photo credits (Wikimedia Commons, CC licenses)
+- `week-4/css/styles.css` — Week 4 sky/teal + orange design system
+- `week-4/js/planner.js` — trip/activity CRUD, validation, calculations,
+  local storage state and rendering
+- `week-4/js/` — `data.js`, `utils.js` (shared Wayfarer data and helpers)
