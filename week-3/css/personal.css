@@ -1,0 +1,122 @@
+/* Week 3 · Personalized Travel Experience
+   Layered on top of css/styles.css: favorite hearts, dashboard blocks,
+   mini cards, profile card, reveal animations and responsive tweaks. */
+
+/* ---------- Navigation badge ---------- */
+.nav-badge {
+  display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem;
+  padding: 0 0.3rem; margin-left: 0.25rem; border-radius: 999px;
+  background: var(--terracotta); color: #fff; font-size: 0.72rem; font-weight: 800;
+  vertical-align: middle; animation: badge-pop 0.35s ease both;
+}
+@keyframes badge-pop { from { transform: scale(0.5); } to { transform: scale(1); } }
+
+/* ---------- Favorite heart button ---------- */
+.fav-btn {
+  position: absolute; right: 0.8rem; top: 0.8rem; z-index: 2;
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line);
+  background: rgba(251, 248, 242, 0.94); color: var(--muted);
+  font-size: 1.25rem; line-height: 1; cursor: pointer; display: grid; place-items: center;
+  box-shadow: 0 4px 14px rgba(30, 43, 39, 0.18);
+  transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.fav-btn:hover { transform: scale(1.1); color: var(--terracotta); border-color: var(--terracotta); }
+.fav-btn:active { transform: scale(0.94); }
+.fav-btn.is-saved { background: var(--terracotta); border-color: var(--terracotta); color: #fff; animation: heart-pop 0.4s ease both; }
+@keyframes heart-pop {
+  0% { transform: scale(0.7); }
+  55% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.heart-inline { color: var(--terracotta); }
+
+/* ---------- Section reveal animation ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.reveal-card { animation: card-in 0.5s ease both; }
+@keyframes card-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Dashboard ---------- */
+.dash-quick { margin: 1.6rem 0 0.5rem; }
+.dash-block { margin-top: 3rem; }
+.dash-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 1rem; flex-wrap: wrap; margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line); padding-bottom: 0.6rem;
+}
+.dash-head h3 { margin: 0; font-size: 1.9rem; }
+.dash-head .meta { margin: 0; max-width: 52ch; }
+.dash-empty { padding: 2.2rem 1.5rem; }
+.reco-reason {
+  margin: 0.1rem 0 0.6rem; font-size: 0.84rem; font-weight: 700; color: var(--forest);
+  background: rgba(46, 74, 65, 0.08); border-left: 3px solid var(--forest);
+  padding: 0.45rem 0.7rem; border-radius: 2px;
+}
+
+/* Recently-viewed rail cards */
+.mini-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease; animation: card-in 0.5s ease both;
+}
+.mini-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.mini-card .card-media { aspect-ratio: 16 / 10; }
+.mini-body { padding: 0.95rem 1.05rem 1.1rem; display: grid; gap: 0.25rem; }
+.mini-body h4 { margin: 0; font-size: 1.35rem; }
+.mini-body .btn { justify-self: start; margin-top: 0.35rem; }
+
+/* ---------- Profile ---------- */
+.profile-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  overflow: hidden; box-shadow: var(--shadow); margin-top: 1.2rem;
+}
+.profile-cover { height: 190px; background-size: cover; background-position: center 45%; }
+.profile-body { padding: 0 2rem 2.2rem; }
+.profile-head { align-items: flex-end; margin-top: -56px; }
+.profile-avatar {
+  background: linear-gradient(135deg, var(--forest), var(--terracotta));
+  border: 4px solid var(--surface); box-shadow: 0 10px 24px -12px rgba(30, 43, 39, 0.55);
+  font-family: var(--serif); letter-spacing: 0.04em; flex: none;
+}
+.profile-id { flex: 1; min-width: min(320px, 100%); padding-bottom: 0.4rem; }
+.profile-id h3 { font-size: 2.4rem; margin: 0 0 0.15rem; }
+.profile-bio { color: var(--muted); max-width: 62ch; margin: 0.4rem 0 0; }
+.profile-stats { margin: 1.8rem 0; }
+.profile-plans { border-top: 1px solid var(--line); padding-top: 1.4rem; margin-bottom: 1.8rem; }
+.profile-form { border-top: 1px solid var(--line); padding-top: 1.4rem; }
+.profile-form .help { margin-top: 0.8rem; }
+
+.plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
+.plan-item {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 0.7rem 0.9rem; animation: card-in 0.45s ease both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.plan-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.plan-item img { width: 84px; height: 60px; object-fit: cover; border-radius: 2px; flex: none; }
+.plan-info { flex: 1; min-width: min(240px, 100%); display: grid; gap: 0.1rem; }
+.plan-info strong { font-family: var(--serif); font-size: 1.35rem; line-height: 1.1; }
+.plan-info span { font-size: 0.87rem; color: var(--muted); }
+.plan-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 820px) {
+  .site-nav { gap: 0.9rem; }
+  .profile-body { padding: 0 1.2rem 1.6rem; }
+  .profile-cover { height: 140px; }
+  .profile-head { margin-top: -44px; }
+  .avatar--xl { width: 88px; height: 88px; font-size: 1.8rem; }
+  .profile-id h3 { font-size: 2rem; }
+}
+@media (max-width: 600px) {
+  .dash-head h3 { font-size: 1.6rem; }
+  .plan-item img { width: 100%; height: 130px; }
+  .plan-actions { width: 100%; }
+  .plan-actions .btn { flex: 1; }
+  .fav-btn { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .reveal-card, .mini-card, .plan-item, .nav-badge, .fav-btn.is-saved { animation: none; }
+}

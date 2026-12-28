@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Eimaan Khan">
+  <meta name="description" content="Wayfarer Week 3: a personalized travel experience with a user profile, favorite destinations, planned trips and a dashboard with recently viewed places and recommendations.">
+  <title>Wayfarer · Personalized Travel Experience (Week 3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/personal.css">
+</head>
+<body>
+  <a class="skip-link" href="#dashboard">Skip to your dashboard</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Wayfarer home">Wayfarer<span>Travel &amp; Tourism</span></a>
+      <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#top" aria-current="page">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#explore">Destinations</a>
+        <a href="#favorites">Favorites <span class="nav-badge" id="favNavCount" hidden>0</span></a>
+        <a href="#profile">Profile</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero has-photo">
+      <div class="photo-bg" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Hunza_Valley_HDR.jpg?width=1200')" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Week 3 · Personalized travel experience</p>
+          <h1>Welcome back, <em id="heroName">traveler.</em></h1>
+          <p class="lead">Wayfarer now remembers you. Save favorite destinations with the heart button, plan trips, and pick up right where you left off — your dashboard, favorites and profile are stored on this device.</p>
+
+          <form class="search-panel" id="searchForm" role="search" style="margin-top:1.8rem">
+            <label for="searchInput">Search destinations or countries</label>
+            <div class="search-row">
+              <input type="search" id="searchInput" placeholder="Try “Japan”, “beach” or “Petra”" autocomplete="off">
+              <button class="btn btn-primary" type="submit">Search</button>
+            </div>
+            <p class="hint" id="resultCount" aria-live="polite"></p>
+          </form>
+          <div class="btn-row" style="margin-top:1rem">
+            <a class="btn btn-primary" href="#dashboard">Open my dashboard</a>
+            <button class="btn btn-ghost" type="button" id="surpriseBtn">Surprise me</button>
+          </div>
+        </div>
+
+        <aside class="panel" aria-label="Your Wayfarer at a glance">
+          <p class="eyebrow">Your Wayfarer</p>
+          <dl class="kv">
+            <div><dt>Favorite destinations</dt><dd id="heroFavCount">0</dd></div>
+            <div><dt>Planned trips</dt><dd id="heroPlanCount">0</dd></div>
+            <div><dt>Recently viewed</dt><dd id="heroRecentCount">0</dd></div>
+            <div><dt>Destinations to explore</dt><dd>10</dd></div>
+          </dl>
+          <p class="meta" style="margin-top:1.4rem">Everything personal is saved in your browser's local storage — no account, no server, and it is still here when you come back.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= Personalized dashboard ================= -->
+    <section class="section reveal" id="dashboard" aria-labelledby="dashboard-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Personalized dashboard</p>
+            <h2 id="dashboard-title">Your journey, <em>at a glance.</em></h2>
+          </div>
+          <p class="meta" id="dashboardGreeting" aria-live="polite"></p>
+        </div>
+
+        <div class="stat-grid" aria-label="Your travel statistics">
+          <div class="stat"><strong id="statFavorites">0</strong><span>Favorite destinations</span></div>
+          <div class="stat"><strong id="statPlanned">0</strong><span>Planned trips</span></div>
+          <div class="stat"><strong id="statRecent">0</strong><span>Recently viewed</span></div>
+          <div class="stat"><strong id="statExplored">0%</strong><span>Of the collection viewed</span></div>
+        </div>
+
+        <nav class="quick-links dash-quick" aria-label="Quick navigation">
+          <a class="quick" href="#explore"><strong>Explore destinations</strong><span>Search, filter and save places you love</span></a>
+          <a class="quick" href="#favorites"><strong>My favorites</strong><span id="quickFavText">Places you have saved with the heart</span></a>
+          <a class="quick" href="#profile"><strong>My profile</strong><span>Your name, bio and planned trips</span></a>
+          <a class="quick" href="#recommendations"><strong>Recommended for you</strong><span>Picks based on what you save and view</span></a>
+        </nav>
+
+        <div class="dash-block">
+          <div class="dash-head">
+            <h3>Recently viewed</h3>
+            <button class="btn-link" type="button" id="clearRecentBtn" hidden>Clear history</button>
+          </div>
+          <div class="h-scroll" id="recentRow" aria-live="polite"></div>
+          <div class="empty-state dash-empty" id="recentEmpty">
+            <h3>Nothing viewed yet.</h3>
+            <p>Open any destination below and it will appear here, so you can jump straight back to it.</p>
+            <a class="btn btn-primary" href="#explore">Browse destinations</a>
+          </div>
+        </div>
+
+        <div class="dash-block">
+          <div class="dash-head">
+            <h3>Favorite destinations</h3>
+            <a class="btn-link" href="#favorites">View all favorites</a>
+          </div>
+          <div class="grid-cards" id="dashFavGrid" aria-live="polite"></div>
+          <div class="empty-state dash-empty" id="dashFavEmpty">
+            <h3>No favorites yet.</h3>
+            <p>Tap the heart on any destination card to save it here for later.</p>
+            <a class="btn btn-primary" href="#explore">Find a favorite</a>
+          </div>
+        </div>
+
+        <div class="dash-block" id="recommendations">
+          <div class="dash-head">
+            <h3>Popular recommendations</h3>
+            <p class="meta" id="recoNote">Most popular places with travelers right now.</p>
+          </div>
+          <div class="grid-cards" id="recoGrid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Explore (from Week 2, now with favorites) ================= -->
+    <section class="section section-alt reveal" id="explore" aria-labelledby="explore-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The collection</p>
+            <h2 id="explore-title">Destinations</h2>
+          </div>
+          <label class="sort" for="sortSelect">Sort by
+            <select id="sortSelect">
+              <option value="popular">Most popular</option>
+              <option value="rating">Highest rated</option>
+              <option value="price">Price: low to high</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </label>
+        </div>
+        <p class="meta">Tap the <span class="heart-inline" aria-hidden="true">♥</span> on a card to save it to your favorites.</p>
+
+        <div class="chips" id="categoryChips" role="group" aria-label="Filter by category"></div>
+
+        <div class="grid-cards" id="destGrid" aria-live="polite"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <h3>Nothing matches that search.</h3>
+          <p>Try a different country, a shorter word, or clear the category filter.</p>
+          <button class="btn btn-primary" type="button" id="resetBtn">Show all destinations</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Favorites ================= -->
+    <section class="section reveal" id="favorites" aria-labelledby="favorites-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Saved by you</p>
+            <h2 id="favorites-title">My favorite <em>destinations.</em></h2>
+          </div>
+          <p class="meta" id="favSummary" aria-live="polite"></p>
+        </div>
+
+        <div class="grid-cards" id="favGrid" aria-live="polite"></div>
+
+        <div class="empty-state" id="favEmpty">
+          <h3>Your favorites list is empty.</h3>
+          <p>Save a destination with its heart button and it will live here — even after you close the tab.</p>
+          <a class="btn btn-primary" href="#explore">Explore destinations</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Profile ================= -->
+    <section class="section section-alt reveal" id="profile" aria-labelledby="profile-title">
+      <div class="container">
+        <p class="eyebrow">User profile</p>
+        <h2 id="profile-title" class="sr-only">Your profile</h2>
+
+        <div class="profile-card">
+          <div class="profile-cover" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Attabad_Lake%2C_Hunza_Pakistan.jpg?width=1200')" aria-hidden="true"></div>
+          <div class="profile-body">
+            <div class="profile-head">
+              <div class="avatar avatar--xl profile-avatar" id="profileAvatar" aria-hidden="true">EK</div>
+              <div class="profile-id">
+                <h3 id="profileName">Eimaan Khan</h3>
+                <p class="meta" id="profileTagline">Computer Science student · UET Mardan · Slow traveler</p>
+                <p class="profile-bio" id="profileBio">I collect mountain mornings, old cities and quiet coastlines. Currently building my travel wishlist one destination at a time.</p>
+              </div>
+            </div>
+
+            <div class="stat-grid profile-stats" aria-label="Profile statistics">
+              <div class="stat"><strong id="profileFavCount">0</strong><span>Favorite destinations</span></div>
+              <div class="stat"><strong id="profilePlanCount">0</strong><span>Planned trips</span></div>
+              <div class="stat"><strong id="profileRecentCount">0</strong><span>Recently viewed</span></div>
+            </div>
+
+            <div class="profile-plans">
+              <h4>Planned trips</h4>
+              <ul class="plan-list" id="planList" aria-live="polite"></ul>
+              <p class="meta" id="planEmpty">No trips planned yet. Open a destination and choose “Plan this trip”, or use the button on a favorite card.</p>
+            </div>
+
+            <form class="profile-form" id="profileForm">
+              <h4>Edit your profile</h4>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="profileNameInput">User name</label>
+                  <input type="text" id="profileNameInput" maxlength="40" autocomplete="name" placeholder="Your name">
+                </div>
+                <div class="field">
+                  <label for="profileTaglineInput">Tagline</label>
+                  <input type="text" id="profileTaglineInput" maxlength="80" placeholder="e.g. Student · Photographer · Food lover">
+                </div>
+                <div class="field full">
+                  <label for="profileBioInput">Short bio</label>
+                  <textarea id="profileBioInput" maxlength="240" rows="3" placeholder="A sentence or two about how you like to travel"></textarea>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Save profile</button>
+                <button class="btn btn-ghost" type="button" id="profileResetBtn">Reset to default</button>
+              </div>
+              <p class="help">Saved in local storage on this device only.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="about" aria-labelledby="about-title">
+      <div class="container split-even">
+        <div>
+          <p class="eyebrow">How Week 3 works</p>
+          <h2 id="about-title">A site that <em>remembers you.</em></h2>
+        </div>
+        <ol class="ticks" style="font-size:1.02rem">
+          <li>Tap the <strong>heart</strong> on any card to save or remove a favorite — it is stored in local storage.</li>
+          <li>Opening a destination adds it to <strong>Recently viewed</strong> on your dashboard.</li>
+          <li><strong>Recommendations</strong> start with the most popular places, then lean toward the categories you save and view.</li>
+          <li>Choose <strong>Plan this trip</strong> to build your planned-trips list on your profile.</li>
+          <li>Edit your name, tagline and bio in the profile — the greeting and avatar update everywhere.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle">
+    <div class="dialog-inner">
+      <div class="gallery" aria-roledescription="carousel" aria-label="Destination gallery">
+        <div class="gallery-track" id="galleryTrack"></div>
+        <div class="gallery-controls">
+          <button class="btn" type="button" id="prevSlide" aria-label="Previous image">&larr; Prev</button>
+          <div class="dots" id="galleryDots"></div>
+          <button class="btn" type="button" id="nextSlide" aria-label="Next image">Next &rarr;</button>
+        </div>
+      </div>
+      <button class="dialog-close" type="button" data-close aria-label="Close details">&times;</button>
+      <div class="dialog-body" id="detailContent"></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Wayfarer</strong> · Personalized Travel Experience · Week 3</span>
+      <span><a href="../index.html">All projects</a> · <a href="../week-2/index.html">Week 2</a> · <a href="credits.html">Photo credits</a> · Designed &amp; built by <strong>Eimaan Khan</strong></span>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/personal.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
