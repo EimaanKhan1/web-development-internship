@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Eimaan Khan">
+  <meta name="description" content="Wayfarer: search, filter and explore handpicked destinations with a gallery view for each one.">
+  <title>Wayfarer · Destination Exploration (Week 2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#explore">Skip to destinations</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Wayfarer home">Wayfarer<span>Travel &amp; Tourism</span></a>
+      <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#top" aria-current="page">Home</a>
+        <a href="#explore">Destinations</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero has-photo">
+        <div class="photo-bg" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Hunza_Valley_HDR.jpg?width=1200')" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Field notes for slow travelers</p>
+          <h1>Find the place that <em>suits your pace.</em></h1>
+          <p class="lead">Ten handpicked destinations across mountains, coasts, deserts and old cities. Search by name or country, narrow by category, and open each one to browse its gallery.</p>
+
+          <form class="search-panel" id="searchForm" role="search" style="margin-top:1.8rem">
+            <label for="searchInput">Search destinations or countries</label>
+            <div class="search-row">
+              <input type="search" id="searchInput" placeholder="Try “Japan”, “beach” or “Petra”" autocomplete="off">
+              <button class="btn btn-primary" type="submit">Search</button>
+            </div>
+            <p class="hint" id="resultCount" aria-live="polite"></p>
+          </form>
+          <div class="btn-row" style="margin-top:1rem">
+            <button class="btn btn-ghost" type="button" id="surpriseBtn">Surprise me</button>
+          </div>
+        </div>
+
+        <aside class="panel" aria-label="Collection at a glance">
+          <p class="eyebrow">In this collection</p>
+          <dl class="kv">
+            <div><dt>Destinations</dt><dd>10</dd></div>
+            <div><dt>Categories</dt><dd>6</dd></div>
+            <div><dt>Gallery views</dt><dd>3 each</dd></div>
+            <div><dt>Services</dt><dd>17 listed</dd></div>
+          </dl>
+          <p class="meta" style="margin-top:1.4rem">Each place has a short story, a highlights list, the best season to visit and a realistic daily budget. Prices are in US dollars.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="explore" aria-labelledby="explore-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The collection</p>
+            <h2 id="explore-title">Destinations</h2>
+          </div>
+          <label class="sort" for="sortSelect">Sort by
+            <select id="sortSelect">
+              <option value="popular">Most popular</option>
+              <option value="rating">Highest rated</option>
+              <option value="price">Price: low to high</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="chips" id="categoryChips" role="group" aria-label="Filter by category"></div>
+
+        <div class="grid-cards" id="destGrid" aria-live="polite"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <h3>Nothing matches that search.</h3>
+          <p>Try a different country, a shorter word, or clear the category filter.</p>
+          <button class="btn btn-primary" type="button" id="resetBtn">Show all destinations</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about" aria-labelledby="about-title">
+      <div class="container split-even">
+        <div>
+          <p class="eyebrow">How to use it</p>
+          <h2 id="about-title">Browse, compare, then go deeper.</h2>
+        </div>
+        <ol class="ticks" style="font-size:1.02rem">
+          <li>Type in the search box, or press a category chip to narrow the list.</li>
+          <li>Change the sort order to compare by rating, price or popularity.</li>
+          <li>Select <strong>View details</strong> to open the story, highlights and gallery.</li>
+          <li>Use the arrow keys or the on-image buttons to move through the three views.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle">
+    <div class="dialog-inner">
+      <div class="gallery" aria-roledescription="carousel" aria-label="Destination gallery">
+        <div class="gallery-track" id="galleryTrack"></div>
+        <div class="gallery-controls">
+          <button class="btn" type="button" id="prevSlide" aria-label="Previous image">&larr; Prev</button>
+          <div class="dots" id="galleryDots"></div>
+          <button class="btn" type="button" id="nextSlide" aria-label="Next image">Next &rarr;</button>
+        </div>
+      </div>
+      <button class="dialog-close" type="button" data-close aria-label="Close details">&times;</button>
+      <div class="dialog-body" id="detailContent"></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Wayfarer</strong> · Destination Exploration · Week 2</span>
+      <span><a href="../index.html">All projects</a> · <a href="credits.html">Photo credits</a> · Designed &amp; built by <strong>Eimaan Khan</strong></span>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
