@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wayfarer — final Travel & Tourism Experience Platform by Eimaan Khan: explore destinations, smart recommendations, services and booking, reviews, favorites and trip planning in one responsive website.">
+  <meta name="author" content="Eimaan Khan">
+  <title>Wayfarer · Travel &amp; Tourism Experience Platform (Week 8 Final)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    /* Apply saved theme before first paint to avoid a flash. */
+    try {
+      var savedTheme = JSON.parse(localStorage.getItem('wayfarer:finalTheme') || '"light"');
+      if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
+    } catch (e) { /* default light theme */ }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Wayfarer home">Wayfarer<span>Travel &amp; Tourism Platform</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">☰</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#explore">Explore</a>
+        <a href="#smart">Smart Picks</a>
+        <a href="#services">Services</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#my-trip">My Trip <span class="nav-badge" id="tripBadge" hidden>0</span></a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <span aria-hidden="true" id="themeIcon">🌙</span><span class="theme-label" id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================ HOME / HERO ============================ -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="badge">✦ Week 8 · Final Project</p>
+          <h1 id="hero-heading">One platform for the <em>whole journey.</em></h1>
+          <p class="lead">Explore destinations, get smart recommendations for your style and budget,
+            book hotels, tours and transport, read real traveler reviews, and build your trip —
+            all in one polished Travel &amp; Tourism Experience Platform.</p>
+
+          <form class="hero-search" id="heroSearchForm" role="search">
+            <label class="sr-only" for="heroSearch">Search destinations</label>
+            <input id="heroSearch" type="search" placeholder="Search Hunza, beaches, Kyoto…" autocomplete="off">
+            <button class="btn btn-primary" type="submit">Search</button>
+          </form>
+          <div class="quick-tags" aria-label="Popular searches">
+            <button type="button" data-quick="Mountains">🏔️ Mountains</button>
+            <button type="button" data-quick="Beaches">🏖️ Beaches</button>
+            <button type="button" data-quick="Pakistan">🇵🇰 Pakistan</button>
+            <button type="button" data-quick="Historical">🏺 Historical</button>
+          </div>
+
+          <dl class="hero-stats">
+            <div><dt id="statDestinations">10</dt><dd>Destinations</dd></div>
+            <div><dt id="statServices">24</dt><dd>Travel services</dd></div>
+            <div><dt id="statReviews">36</dt><dd>Traveler reviews</dd></div>
+            <div><dt id="statRating">4.1★</dt><dd>Average rating</dd></div>
+          </dl>
+
+          <a class="dev-chip" href="#about">
+            <span class="dev-chip-avatar" aria-hidden="true">
+              <svg viewBox="0 0 100 100" role="img" aria-label="Illustrated avatar of the developer">
+                <circle cx="50" cy="50" r="50" fill="#f6e3c5"/>
+                <path d="M50 12c16 0 26 12 26 30 0 22-8 34-14 42H38c-6-8-14-20-14-42 0-18 10-30 26-30z" fill="#3b2a20"/>
+                <ellipse cx="50" cy="46" rx="17" ry="20" fill="#f2c49b"/>
+                <path d="M33 44c0-14 8-22 17-22s17 8 17 22c-5-9-10-13-17-13s-12 4-17 13z" fill="#3b2a20"/>
+                <circle cx="43" cy="47" r="2.2" fill="#2b1c12"/><circle cx="57" cy="47" r="2.2" fill="#2b1c12"/>
+                <path d="M44 57q6 5 12 0" stroke="#b3543f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                <path d="M28 100c2-14 11-20 22-20s20 6 22 20z" fill="#0f766e"/>
+              </svg>
+            </span>
+            <span><strong>Built by Eimaan Khan</strong><small>Web Development Intern · CODIORA · UET Mardan</small></span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="hero-collage" aria-hidden="true">
+          <figure class="collage-main"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hunza_Valley_HDR.jpg?width=1000" alt="" width="1000" height="750" fetchpriority="high"></figure>
+          <figure class="collage-a"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Diamonds_Thudufushi_Beach_and_Water_Villas%2C_May_2017_-08.jpg?width=800" alt="" width="800" height="600" loading="lazy"></figure>
+          <figure class="collage-b"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fushimi-Inari-Shrine-Senbon-Torii-2018-Luka-Peternel.jpg?width=800" alt="" width="800" height="600" loading="lazy"></figure>
+          <div class="hero-card-float"><strong>★ 4.8</strong><span>Hunza Valley · from $120/day</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ POPULAR ============================ -->
+    <section class="section" aria-labelledby="popular-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Loved by travelers</p>
+          <h2 id="popular-heading">Popular destinations</h2>
+          <p class="section-sub">The places Wayfarer travelers save, plan and rate the most. Tap the heart to save a favorite, or add a place straight to your trip.</p>
+        </div>
+        <div class="grid-cards" id="popularGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============================ FEATURED EXPERIENCES ============================ -->
+    <section class="section section-alt" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Featured travel experiences</p>
+          <h2 id="featured-heading">Experiences worth the journey</h2>
+          <p class="section-sub">Top-rated stays, tours and activities from our travel services — bookable below in the Services section.</p>
+        </div>
+        <div class="grid-cards" id="featuredGrid"></div>
+        <p class="center"><a class="btn btn-ghost" href="#services">Browse all services ↓</a></p>
+      </div>
+    </section>
+
+    <!-- ============================ EXPLORE ============================ -->
+    <section class="section" id="explore" aria-labelledby="explore-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Destinations / Explore</p>
+          <h2 id="explore-heading">Explore every destination</h2>
+          <p class="section-sub">Search, filter by category and budget, and sort by rating, price or popularity.</p>
+        </div>
+
+        <div class="toolbar" role="search">
+          <div class="field grow">
+            <label for="exploreSearch">Search</label>
+            <input id="exploreSearch" type="search" placeholder="Name, country, highlight…" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="budgetFilter">Budget</label>
+            <select id="budgetFilter">
+              <option value="All">All budgets</option>
+              <option value="Low">Low · under $90/day</option>
+              <option value="Medium">Medium · $90–$175/day</option>
+              <option value="High">High · $240+/day</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sortSelect">Sort by</label>
+            <select id="sortSelect">
+              <option value="popularity">Most popular</option>
+              <option value="rating">Highest rated</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="chip-row" id="categoryChips" role="group" aria-label="Filter by category"></div>
+        <p class="result-count" id="exploreCount" aria-live="polite"></p>
+        <div class="grid-cards" id="exploreGrid"></div>
+        <div class="empty-state" id="exploreEmpty" hidden>
+          <p><strong>No destinations match that search.</strong></p>
+          <p>Try a different keyword, or clear the filters to see all 10 destinations.</p>
+          <button class="btn btn-ghost" type="button" id="clearExplore">Clear search &amp; filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ SMART PICKS ============================ -->
+    <section class="section section-smart" id="smart" aria-labelledby="smart-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Smart travel recommendation</p>
+          <h2 id="smart-heading">Tell us your style. We’ll find your place.</h2>
+          <p class="section-sub">Our JavaScript recommendation engine scores every destination against your budget,
+            travel type, preferred environment and trip length — then explains exactly why each place matches.</p>
+        </div>
+
+        <div class="smart-layout">
+          <form class="panel pref-form" id="prefForm" aria-label="Your travel preferences">
+            <fieldset>
+              <legend>Budget</legend>
+              <div class="chip-row" id="budgetChips" role="radiogroup" aria-label="Budget"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Travel type</legend>
+              <div class="chip-row" id="typeChips" role="radiogroup" aria-label="Travel type"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Preferred environment</legend>
+              <div class="chip-row" id="envChips" role="radiogroup" aria-label="Preferred environment"></div>
+            </fieldset>
+            <div class="field">
+              <label for="durationRange">Trip duration: <output id="durationOut" for="durationRange">5 days</output></label>
+              <input id="durationRange" type="range" min="2" max="10" step="1" value="5">
+            </div>
+            <div class="field">
+              <label for="travelersInput">Number of travelers</label>
+              <div class="stepper">
+                <button type="button" id="travelersMinus" aria-label="One fewer traveler">−</button>
+                <input id="travelersInput" type="number" min="1" max="10" value="2" inputmode="numeric">
+                <button type="button" id="travelersPlus" aria-label="One more traveler">+</button>
+              </div>
+              <p class="field-error" id="travelersInput-error" role="alert"></p>
+            </div>
+            <button class="btn btn-ghost" type="button" id="resetPrefs">Reset preferences</button>
+            <p class="hint">Example: Adventure + Mountains + Medium budget → Hunza, Skardu, Swat.</p>
+          </form>
+
+          <div>
+            <p class="result-count" id="smartCount" aria-live="polite"></p>
+            <div class="grid-cards grid-smart" id="smartGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ SERVICES & BOOKING ============================ -->
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Travel services / Booking</p>
+          <h2 id="services-heading">Book the stay, the ride, the whole experience</h2>
+          <p class="section-sub">Hotels, transportation, tour packages, activities and restaurants — with a complete booking workflow.</p>
+        </div>
+        <div class="chip-row" id="serviceChips" role="group" aria-label="Filter services by category"></div>
+        <p class="result-count" id="serviceCount" aria-live="polite"></p>
+        <div class="grid-cards" id="serviceGrid"></div>
+
+        <div class="booking-layout" id="booking">
+          <form class="panel" id="bookingForm" novalidate aria-labelledby="booking-heading">
+            <h3 id="booking-heading">Booking request</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="bkName">Full name *</label>
+                <input id="bkName" type="text" autocomplete="name" placeholder="e.g. Eimaan Khan">
+                <p class="field-error" id="bkName-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="bkEmail">Email *</label>
+                <input id="bkEmail" type="email" autocomplete="email" placeholder="you@example.com">
+                <p class="field-error" id="bkEmail-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="bkPhone">Phone number *</label>
+                <input id="bkPhone" type="tel" autocomplete="tel" placeholder="+92 300 1234567">
+                <p class="field-error" id="bkPhone-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="bkService">Selected service *</label>
+                <select id="bkService"></select>
+                <p class="field-error" id="bkService-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="bkDate">Booking date *</label>
+                <input id="bkDate" type="date">
+                <p class="field-error" id="bkDate-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="bkPeople">Number of people *</label>
+                <input id="bkPeople" type="number" min="1" max="50" value="2" inputmode="numeric">
+                <p class="field-error" id="bkPeople-error" role="alert"></p>
+              </div>
+              <div class="field span-2">
+                <label for="bkRequest">Special request <span class="optional">(optional)</span></label>
+                <textarea id="bkRequest" rows="3" placeholder="Early check-in, window seat, vegetarian meals…"></textarea>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Submit booking request</button>
+            <p class="hint">Demo booking — no real payment is taken.</p>
+          </form>
+
+          <aside class="panel summary-panel" aria-labelledby="summary-heading">
+            <h3 id="summary-heading">Booking summary</h3>
+            <dl class="summary-list" id="bookingSummary"></dl>
+            <div id="bookingConfirmation" aria-live="polite"></div>
+          </aside>
+        </div>
+
+        <div class="panel" id="myBookingsPanel">
+          <h3>My bookings <span class="nav-badge" id="bookingBadge" hidden>0</span></h3>
+          <div id="myBookings"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ REVIEWS ============================ -->
+    <section class="section section-alt" id="reviews" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Reviews &amp; ratings</p>
+          <h2 id="reviews-heading">Real trips. Real travelers. Real reviews.</h2>
+          <p class="section-sub">Read what travelers loved (and what they didn’t), mark reviews helpful, and share your own experience.</p>
+        </div>
+
+        <div class="reviews-layout">
+          <div>
+            <div class="panel rating-summary" id="ratingSummary" aria-label="Average rating summary"></div>
+            <div class="chip-row" id="reviewChips" role="group" aria-label="Filter reviews by stars"></div>
+            <p class="result-count" id="reviewCount" aria-live="polite"></p>
+            <div class="review-list" id="reviewList"></div>
+            <div class="empty-state" id="reviewEmpty" hidden>
+              <p><strong>No reviews with this rating yet.</strong></p>
+              <p>Be the first to share one using the form.</p>
+            </div>
+          </div>
+
+          <form class="panel" id="reviewForm" novalidate aria-labelledby="write-review-heading">
+            <h3 id="write-review-heading">Write a review</h3>
+            <div class="field">
+              <label for="rvName">Your name *</label>
+              <input id="rvName" type="text" autocomplete="name" placeholder="e.g. Eimaan Khan">
+              <p class="field-error" id="rvName-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="rvItem">Destination / service *</label>
+              <select id="rvItem"></select>
+              <p class="field-error" id="rvItem-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <span class="field-label" id="starLabel">Your rating *</span>
+              <div class="star-picker" id="starPicker" role="radiogroup" aria-labelledby="starLabel"></div>
+              <p class="rating-word" id="ratingWord" aria-live="polite">Tap a star: 1 Poor → 5 Excellent</p>
+              <p class="field-error" id="rvRating-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="rvTitle">Review title <span class="optional">(optional)</span></label>
+              <input id="rvTitle" type="text" placeholder="Amazing experience!">
+            </div>
+            <div class="field">
+              <label for="rvText">Your review *</label>
+              <textarea id="rvText" rows="4" placeholder="The hotel was clean and the staff were very helpful…"></textarea>
+              <p class="field-error" id="rvText-error" role="alert"></p>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Submit review</button>
+            <p class="hint">Your review is saved in this browser (local storage).</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ MY TRIP ============================ -->
+    <section class="section" id="my-trip" aria-labelledby="my-trip-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Favorites &amp; trip plan</p>
+          <h2 id="my-trip-heading">My trip</h2>
+          <p class="section-sub">Places you hearted and destinations you added to your plan, with days and a live estimated budget.</p>
+        </div>
+        <div class="trip-layout">
+          <div class="panel">
+            <h3>♥ Favorite destinations</h3>
+            <div id="favoritesList"></div>
+          </div>
+          <div class="panel">
+            <h3>🗓️ Trip plan</h3>
+            <div id="planList"></div>
+            <dl class="summary-list" id="planTotals"></dl>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="#services">Book services for this trip</a>
+              <button class="btn btn-ghost" type="button" id="clearPlan">Clear plan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ ABOUT / DEVELOPER ============================ -->
+    <section class="section section-alt" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Meet the developer</p>
+          <h2 id="about-heading">About this platform</h2>
+        </div>
+        <div class="about-layout">
+          <figure class="developer-card">
+            <!-- Stylized illustrated avatar (not a photograph) — replace with a real photo anytime. -->
+            <svg class="developer-art" viewBox="0 0 320 320" role="img" aria-labelledby="devArtTitle devArtDesc">
+              <title id="devArtTitle">Illustrated portrait of a girl traveler with a backpack</title>
+              <desc id="devArtDesc">A stylized illustration representing developer Eimaan Khan, a girl traveler wearing a teal jacket and coral backpack in front of mountains and a sun.</desc>
+              <defs>
+                <linearGradient id="devSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#bfe8dd"/><stop offset="1" stop-color="#f6e3c5"/>
+                </linearGradient>
+                <linearGradient id="devJacket" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#115e59"/>
+                </linearGradient>
+              </defs>
+              <rect width="320" height="320" rx="28" fill="url(#devSky)"/>
+              <circle cx="258" cy="62" r="30" fill="#f4b860"/>
+              <path d="M0 210 L80 110 L140 185 L205 95 L320 215 L320 320 L0 320 Z" fill="#2e6f63" opacity=".55"/>
+              <path d="M0 250 L95 160 L175 235 L245 155 L320 245 L320 320 L0 320 Z" fill="#1d4f45" opacity=".8"/>
+              <path d="M205 95 l18 24 -14 4 -10 -12 -9 10 -13 -5z" fill="#ffffff"/>
+              <path d="M80 110 l15 20 -12 3 -8 -10 -8 8 -11 -4z" fill="#ffffff"/>
+              <!-- backpack -->
+              <rect x="196" y="196" width="52" height="78" rx="18" fill="#e4572e"/>
+              <rect x="208" y="216" width="28" height="30" rx="9" fill="#f08a5d"/>
+              <path d="M196 214 q-16 8 -14 34" stroke="#c7431f" stroke-width="9" fill="none" stroke-linecap="round"/>
+              <!-- hair back -->
+              <path d="M160 66c34 0 54 26 54 62 0 44-14 74-26 92h-56c-12-18-26-48-26-92 0-36 20-62 54-62z" fill="#3b2a20"/>
+              <!-- body / jacket -->
+              <path d="M104 320c4-52 26-78 56-78s52 26 56 78z" fill="url(#devJacket)"/>
+              <path d="M160 242l-16 78h32z" fill="#fdf6ec"/>
+              <path d="M118 262q42 18 84 0" stroke="#0b3f3a" stroke-width="5" fill="none" opacity=".35"/>
+              <!-- neck + face -->
+              <rect x="148" y="196" width="24" height="34" rx="10" fill="#e8b184"/>
+              <ellipse cx="160" cy="150" rx="42" ry="50" fill="#f2c49b"/>
+              <circle cx="118" cy="154" r="8" fill="#f2c49b"/><circle cx="202" cy="154" r="8" fill="#f2c49b"/>
+              <!-- hair front -->
+              <path d="M118 146c-2-38 18-60 42-60s44 22 42 60c-10-24-24-34-42-34s-32 10-42 34z" fill="#3b2a20"/>
+              <path d="M118 146c0 34 4 58 12 76l14-6c-8-20-12-44-12-70zM202 146c0 34-4 58-12 76l-14-6c8-20 12-44 12-70z" fill="#3b2a20"/>
+              <!-- face -->
+              <path d="M132 146q8-6 16 0M172 146q8-6 16 0" stroke="#3b2a20" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <circle cx="140" cy="158" r="4.4" fill="#2b1c12"/><circle cx="180" cy="158" r="4.4" fill="#2b1c12"/>
+              <circle cx="141.6" cy="156.4" r="1.4" fill="#fff"/><circle cx="181.6" cy="156.4" r="1.4" fill="#fff"/>
+              <path d="M160 160q-4 12 2 16" stroke="#d99a68" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M146 188q14 11 28 0" stroke="#b3543f" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="128" cy="178" rx="9" ry="5.5" fill="#f0a58e" opacity=".65"/>
+              <ellipse cx="192" cy="178" rx="9" ry="5.5" fill="#f0a58e" opacity=".65"/>
+              <!-- earrings + necklace -->
+              <circle cx="118" cy="170" r="4" fill="#f4b860"/><circle cx="202" cy="170" r="4" fill="#f4b860"/>
+              <path d="M140 238q20 14 40 0" stroke="#f4b860" stroke-width="4" fill="none"/>
+              <circle cx="160" cy="250" r="5" fill="#e4572e"/>
+            </svg>
+            <figcaption>
+              <strong>Eimaan Khan</strong>
+              <span>Web Development Intern · CODIORA · UET Mardan</span>
+              <small>Illustrated avatar — replace with your own photo anytime.</small>
+            </figcaption>
+          </figure>
+
+          <div class="about-copy">
+            <h3>Hi, I’m Eimaan Khan 👋</h3>
+            <p>I built <strong>Wayfarer</strong> over eight weeks of my CODIORA web development internship.
+              What began as a destination-exploration page grew, week by week, into this final
+              Travel &amp; Tourism Experience Platform: personalized favorites and profiles, a trip planner,
+              travel services with booking, community reviews, and a smart recommendation assistant —
+              now combined into one responsive, accessible product built with HTML, CSS and JavaScript.</p>
+            <ul class="skill-list" aria-label="Skills used">
+              <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive design</li>
+              <li>Local Storage</li><li>Form validation</li><li>Accessibility</li><li>Git &amp; GitHub Pages</li>
+            </ul>
+            <h3>The 8-week journey</h3>
+            <ol class="journey">
+              <li><a href="../week-2/index.html">Week 2 · Destination Exploration</a></li>
+              <li><a href="../week-3/index.html">Week 3 · Personalized Experience</a></li>
+              <li><a href="../week-4/index.html">Week 4 · Smart Trip Planner</a></li>
+              <li><a href="../week-5/index.html">Week 5 · Services &amp; Booking</a></li>
+              <li><a href="../week-6/index.html">Week 6 · Reviews &amp; Community</a></li>
+              <li><a href="../week-7/index.html">Week 7 · Smart Travel Assistant</a></li>
+              <li><strong>Week 8 · Final Platform (you are here)</strong></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CTA ============================ -->
+    <section class="cta" aria-labelledby="cta-heading">
+      <div class="container cta-inner">
+        <h2 id="cta-heading">Your next journey starts with one smart pick.</h2>
+        <p>Answer four quick preference questions and let Wayfarer match you with your place.</p>
+        <div class="btn-row center">
+          <a class="btn btn-light" href="#smart">Get my smart picks</a>
+          <a class="btn btn-outline-light" href="#explore">Explore destinations</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand footer-brand">Wayfarer<span>Travel &amp; Tourism Platform</span></p>
+        <p>Final project (Week 8) by <strong>Eimaan Khan</strong> · CODIORA Web Development Internship · UET Mardan.</p>
+      </div>
+      <nav aria-label="Platform sections">
+        <h3>Platform</h3>
+        <a href="#explore">Explore</a><a href="#smart">Smart Picks</a><a href="#services">Services &amp; Booking</a>
+        <a href="#reviews">Reviews</a><a href="#my-trip">My Trip</a><a href="#about">About the developer</a>
+      </nav>
+      <nav aria-label="Weekly projects">
+        <h3>Weekly projects</h3>
+        <a href="../week-2/index.html">Week 2</a><a href="../week-3/index.html">Week 3</a><a href="../week-4/index.html">Week 4</a>
+        <a href="../week-5/index.html">Week 5</a><a href="../week-6/index.html">Week 6</a><a href="../week-7/index.html">Week 7</a>
+        <a href="../index.html">All projects</a>
+      </nav>
+      <div>
+        <h3>Credits</h3>
+        <p>Destination photographs from Wikimedia Commons — see <a href="credits.html">photo credits</a>.</p>
+        <p><a href="https://github.com/EimaanKhan1/web-development-internship" rel="noopener">GitHub repository</a></p>
+      </div>
+    </div>
+    <div class="container footer-base">© 2026 Eimaan Khan · Wayfarer · Built with HTML, CSS &amp; JavaScript</div>
+  </footer>
+
+  <!-- Destination details dialog -->
+  <dialog class="detail-dialog" id="destDialog" aria-labelledby="destDialogTitle">
+    <button class="dialog-close" type="button" data-close aria-label="Close destination details">✕</button>
+    <div id="destDialogBody"></div>
+  </dialog>
+
+  <!-- Service details dialog -->
+  <dialog class="detail-dialog" id="serviceDialog" aria-labelledby="serviceDialogTitle">
+    <button class="dialog-close" type="button" data-close aria-label="Close service details">✕</button>
+    <div id="serviceDialogBody"></div>
+  </dialog>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/final.js"></script>
+</body>
+</html>

@@ -2,6 +2,13 @@
 
 Weekly web development internship tasks (Weeks 2–8), each in its own folder.
 
+**Final project:** [`week-8/`](week-8/) — **Wayfarer, the Travel & Tourism
+Experience Platform**, combining all eight weeks into one professional product:
+destination exploration, personalization, trip planning, travel services and
+booking, reviews and ratings, and smart recommendations, with dark/light mode
+and a meet-the-developer profile. Built with HTML, CSS and JavaScript by
+**Eimaan Khan** (CODIORA Web Development Internship, UET Mardan).
+
 ## Projects
 
 | Week | Project | Folder |
@@ -12,7 +19,7 @@ Weekly web development internship tasks (Weeks 2–8), each in its own folder.
 | 5 | Wayfarer · Travel Services & Booking (services, booking workflow) | [`week-5/`](week-5/) |
 | 6 | Wayfarer · Reviews & Travel Community (ratings, reviews, helpful votes) | [`week-6/`](week-6/) |
 | 7 | Wayfarer · Smart Travel Assistant (recommendations, assistant, optimization) | [`week-7/`](week-7/) |
-| 8 | Coming soon | — |
+| 8 | Wayfarer · Travel & Tourism Experience Platform (final project) | [`week-8/`](week-8/) |
 
 ## Week 2 — Wayfarer
 
@@ -203,3 +210,53 @@ File structure:
 - `week-7/js/smart.js` — scoring engine, recommendation cards, travel
   assistant keyword logic, preference persistence (`window.SmartLogic`)
 - `week-7/js/` — `data.js`, `utils.js` (shared Wayfarer data and helpers)
+
+## Week 8 — Final Professional Travel & Tourism Experience Platform
+
+The final project combines every major feature from Weeks 2–7 into one
+polished, real-world product in a rich emerald-teal + warm sand + coral
+design, with a dark/light mode toggle.
+
+- **Professional home page** — hero with search and popular quick tags, live
+  platform stats, photo collage, popular destinations, featured travel
+  experiences, services and reviews previews, and a call-to-action section.
+- **Destinations / Explore** — search across names, countries and highlights,
+  category chips, budget filter, and sorting (popularity, rating, price,
+  name), with result counts and a helpful empty state.
+- **Destination details** — dialog with photo gallery, location, description,
+  highlights, activities, estimated daily budget, ideal duration, best
+  season, rating and a trip-cost estimate.
+- **Travel services & booking** — 24 services across hotels, transportation,
+  tour packages, activities and restaurants; service detail dialogs with
+  facilities and terms; a validated booking form (name, email, phone, date,
+  people) with a live price summary (price × people + 5% service fee),
+  confirmation with a generated Booking ID (e.g. `TRV-00125`), and saved
+  bookings with cancellation in local storage.
+- **Reviews & ratings** — average rating with 5→1 star distribution bars,
+  36 seeded reviews plus your own, star filtering, helpful votes, and a
+  write-a-review form with an interactive 1–5 star picker (Poor → Excellent)
+  and validation.
+- **Smart recommendations** — preference form (budget, travel type,
+  preferred environment, duration, travelers) feeding a rule-based scoring
+  engine with match percentages, estimated totals and generated
+  "Why recommended" reasons (Adventure + Mountains + Medium budget ranks
+  Hunza, Skardu and Swat at the top, as in the Week 7 task example).
+- **Favorites & My Trip** — heart any destination, add places to a trip plan
+  with editable days, and see live place/day/budget totals — all persisted
+  in local storage.
+- **Meet the developer** — profile section for **Eimaan Khan** (Web
+  Development Intern, CODIORA, UET Mardan) with an illustrated girl-traveler
+  avatar, skills list and the full 8-week journey with links to every week.
+- **Quality** — fully responsive with a mobile menu, sticky navigation,
+  skip link, ARIA labels/live regions, keyboard-friendly controls, visible
+  focus, reduced-motion support, lazy-loaded sized images, and no broken
+  links or console errors.
+
+File structure:
+
+- `week-8/index.html` — the complete final platform (single page)
+- `week-8/credits.html` — photo credits (Wikimedia Commons, CC licenses)
+- `week-8/css/styles.css` — Week 8 emerald/sand/coral design system + dark mode
+- `week-8/js/final.js` — all integrated logic by module (explore, smart
+  scoring, booking, reviews, favorites/plan, theme; `window.FinalLogic`)
+- `week-8/js/` — `data.js`, `utils.js` (shared Wayfarer data and helpers)
